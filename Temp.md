@@ -5,6 +5,25 @@
 
 PySpark Structured Streaming is a scalable, fault-tolerant stream processing engine built on the Spark SQL engine. It allows you to express streaming computations using standard PySpark DataFrames and SQL queries, treating live streaming data as an unbounded (continuously growing) table.
 
+**checkpointLocation**
+
+* checkpointLocation (configured via .option("checkpointLocation", "/path/to/checkpoint")) is a mandatory PySpark Structured Streaming option that defines a directory where Spark writes append-only write-ahead logs, micro-batch offsets, and execution metadata.
+It serves as the state store and recovery mechanism for streaming pipelines.
+
+## Unity Catalog Volumes
+
+Unity Catalog Volumes are governed, path-based containers in Databricks designed for managing, accessing, and securing non-tabular files (like raw JSONs, CSVs, images, parquet dumps, and models) inside cloud storage.
+* Before Volumes, managing unstructured or semi-structured data required storing storage account keys or SAS tokens in code, mounting Azure Blob Storage/ADLS Gen2 directly to DBFS, or managing cloud IAM roles per workspace. Volumes bring Unity Catalog's unified governance and SQL permissions directly to file system paths.
+
+## cloudFiles
+
+cloudFiles is the format identifier used in PySpark Structured Streaming to invoke Databricks Auto Loader as the data source reader.
+* When you write .format("cloudFiles") in PySpark, you instruct the Spark execution engine to use Databricks' optimized ingestion technology rather than the standard file reader.
+
+**schemaLocation**
+
+* In PySpark Auto Loader (cloudFiles), the schema location (configured via .option("cloudFiles.schemaLocation", "/path/to/schema")) is a dedicated directory where Auto Loader persists the inferred database schema and tracks schema changes over time.
+
 # Create PySpark Structured Streaming Notebook
 
 /Workspace/Users/nguyenvietbao2902@gmail.com/azure_databricks/bundle_1/src/Notebook_SparkStreaming
