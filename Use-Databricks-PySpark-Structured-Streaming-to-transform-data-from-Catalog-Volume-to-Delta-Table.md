@@ -24,67 +24,68 @@ cloudFiles is the format identifier used in PySpark Structured Streaming to invo
 
 * In PySpark Auto Loader (cloudFiles), the schema location (configured via .option("cloudFiles.schemaLocation", "/path/to/schema")) is a dedicated directory where Auto Loader persists the inferred database schema and tracks schema changes over time.
 
-# Create PySpark Structured Streaming Notebook
+# Use Databricks PySpark Structured Streaming to transform data from Catalog Volume to Delta Table
+
+## Create PySpark Structured Streaming Notebook
 
 /Workspace/Users/nguyenvietbao2902@gmail.com/azure_databricks/bundle_1/src/Notebook_SparkStreaming
 
-## 1. Define Paths in Unity Catalog Volume
+**1. Define Paths in Unity Catalog Volume**
 
-from pyspark.sql.functions import col, current_timestamp, expr
-from pyspark.sql.types import StructType, StructField, StringType, DoubleType, TimestampType
+> from pyspark.sql.functions import col, current_timestamp, expr
+> from pyspark.sql.types import StructType, StructField, StringType, DoubleType, TimestampType
 
-volume_path = "/Volumes/main/default/landing_volume"
-source_directory = f"{volume_path}/raw_sales/"
-schema_location = f"{volume_path}/_schemas/sales_sql"
-checkpoint_location = f"{volume_path}/_checkpoints/sales_bronze_sql"
-target_table = "main.default.sales_bronze_sql"
+> volume_path = "/Volumes/main/default/landing_volume"
+> source_directory = f"{volume_path}/raw_sales/"
+> schema_location = f"{volume_path}/_schemas/sales_sql"
+> checkpoint_location = f"{volume_path}/_checkpoints/sales_bronze_sql"
+> target_table = "main.default.sales_bronze_sql"
 
-## 2. Define Explicit Schema matching sales_data.json
+**2. Define Explicit Schema matching sales_data.json**
 
-sales_schema = StructType([
-    StructField("order_id", StringType(), True),
-    StructField("customer_id", StringType(), True),
-    StructField("amount", DoubleType(), True),
-    StructField("status", StringType(), True),
-    StructField("transaction_timestamp", StringType(), True)
-])
+> sales_schema = StructType([
+>     StructField("order_id", StringType(), True),
+>     StructField("customer_id", StringType(), True),
+>     StructField("amount", DoubleType(), True),
+>     StructField("status", StringType(), True),
+>     StructField("transaction_timestamp", StringType(), True)
+> ])
 
-## 3. Read Stream using Auto Loader (cloudFiles)
+**3. Read Stream using Auto Loader (cloudFiles)**
 
-raw_stream_df = (
-    spark.readStream
-    .format("cloudFiles")
-    .option("cloudFiles.format", "json")
-    .option("cloudFiles.schemaLocation", schema_location)
-    .schema(sales_schema)
-    .load(source_directory)
-)
+> raw_stream_df = (
+>     spark.readStream
+>     .format("cloudFiles")
+>     .option("cloudFiles.format", "json")
+>     .option("cloudFiles.schemaLocation", schema_location)
+>     .schema(sales_schema)
+>     .load(source_directory)
+> )
 
-## 4. Apply Transformations & Audit Metadata
+**4. Apply Transformations & Audit Metadata**
 
-transformed_df = (
-    raw_stream_df
-    .withColumn("transaction_timestamp", col("transaction_timestamp").cast("timestamp"))
-    .withColumn("ingestion_timestamp", current_timestamp())
-    .withColumn("source_file", expr("_metadata.file_name"))
-)
+> transformed_df = (
+>     raw_stream_df
+>     .withColumn("transaction_timestamp", col("transaction_timestamp").cast("timestamp"))
+>     .withColumn("ingestion_timestamp", current_timestamp())
+>     .withColumn("source_file", expr("_metadata.file_name"))
+> )
 
-## 5. Write Stream to Delta Lake Table
+**5. Write Stream to Delta Lake Table**
 
-query = (
-    transformed_df.writeStream
-    .format("delta")
-    .outputMode("append")
-    .option("checkpointLocation", checkpoint_location)
-    .option("mergeSchema", "true")
-    .trigger(availableNow=True)  # Micro-batch ingestion on Serverless compute
-    .toTable(target_table)
-)
+> query = (
+>     transformed_df.writeStream
+>     .format("delta")
+>     .outputMode("append")
+>     .option("checkpointLocation", checkpoint_location)
+>     .option("mergeSchema", "true")
+>     .trigger(availableNow=True)  # Micro-batch ingestion on Serverless compute
+>     .toTable(target_table)
+> )
 
-## 6. Wait for stream completion when orchestrated by Lakeflow Jobs
+**6. Wait for stream completion when orchestrated by Lakeflow Jobs**
 
-query.awaitTermination()
-
+> query.awaitTermination()
 
 ## Deploy Lakeflow Job to Development Environment
 
@@ -97,25 +98,6 @@ Deployment output
 * Files: 0 uploaded, 0 deleted
 * Resources: 0 created, 1 changed, 0 deleted, 0 unchanged
 * [10/15/2026, 4:33:33 PM] Finished "deploy" on "dev" target successfully
-
-Job details
-* Job ID: 859543542744860 
-* Creator: Bao Nguyen
-* Run as: Bao Nguyen
-* Description: Lineage
-* Performance optimized: On
-* Schedules & Triggers: File arrival
-* /Volumes/main/default/landing_volume/raw_sales/ > (Paused)
-* Job parameters: No job parameters are defined for this job
-* Compute: Serverless
-* Environments: default
-* Environment version: 1
-* Tags: dev: nguyenvietba...
-* Job notifications: No notifications
-* Git: Not configured
-* Permissions
-* Bao Nguyen: Is Owner
-* admins: Can Manage
 
 ## Run Lakeflow Job and check Delta Table
 
