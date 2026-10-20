@@ -24,6 +24,12 @@ cloudFiles is the format identifier used in PySpark Structured Streaming to invo
 
 * In PySpark Auto Loader (cloudFiles), the schema location (configured via .option("cloudFiles.schemaLocation", "/path/to/schema")) is a dedicated directory where Auto Loader persists the inferred database schema and tracks schema changes over time.
 
+# Prerequisites
+
+## Use Databricks Auto Loader and Lakeflow Job to load data from Catalog Volume to Delta Table
+
+https://github.com/bao2902/doc_azure_databricks/wiki/2.3.-Use-Databricks-Auto-Loader-and-Lakeflow-Job-to-load-data-from-Catalog-Volume-to-Delta-Table
+
 # Use Databricks PySpark Structured Streaming to transform data from Catalog Volume to Delta Table
 
 ## Create PySpark Structured Streaming Notebook
@@ -86,6 +92,38 @@ cloudFiles is the format identifier used in PySpark Structured Streaming to invo
 **6. Wait for stream completion when orchestrated by Lakeflow Jobs**
 
 > query.awaitTermination()
+
+## Define Lakeflow Job
+
+/Workspace/Users/nguyenvietbao2902@gmail.com/azure_databricks/bundle_1/resources/bundle_1_job.job.yml
+
+bundle_1\resources\bundle_1_job.job.yml
+
+> resources:
+>   jobs:
+>     bundle_1_job:
+>       name: "[${bundle.target}] bundle_1_job"
+
+>       queue:
+>         enabled: true
+
+>       trigger:
+>         file_arrival:
+>           url: /Volumes/main/default/landing_volume/raw_sales/
+>           min_time_between_triggers_seconds: 60
+>           wait_after_last_change_seconds: 60
+
+>         pause_status: UNPAUSED
+>       environments:
+>         - environment_key: default
+>           spec:
+>             client: "1"
+
+>       tasks:
+>         - task_key: run_notebook_auto_loader
+>           environment_key: default
+>           notebook_task:
+>             notebook_path: ..src/Notebook_SparkStreaming.ipynb
 
 ## Deploy Lakeflow Job to Development Environment
 
