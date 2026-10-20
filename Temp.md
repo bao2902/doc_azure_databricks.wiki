@@ -65,3 +65,67 @@ query = (
 ## 6. Wait for stream completion when orchestrated by Lakeflow Jobs
 
 query.awaitTermination()
+
+
+## Deploy Lakeflow Job to Development Environment
+
+Deployments > Source: bundle_1 > Target: dev > Deploy
+
+Deployment output
+* [10/15/2026, 4:33:30 PM] Running "deploy" on "dev" target
+* Source-linked deployment is enabled. Deployed resources reference the source files in your working tree instead of separate copies.
+* Updated jobs.bundle_1_job
+* Files: 0 uploaded, 0 deleted
+* Resources: 0 created, 1 changed, 0 deleted, 0 unchanged
+* [10/15/2026, 4:33:33 PM] Finished "deploy" on "dev" target successfully
+
+Job details
+* Job ID: 859543542744860 
+* Creator: Bao Nguyen
+* Run as: Bao Nguyen
+* Description: Lineage
+* Performance optimized: On
+* Schedules & Triggers: File arrival
+* /Volumes/main/default/landing_volume/raw_sales/ > (Paused)
+* Job parameters: No job parameters are defined for this job
+* Compute: Serverless
+* Environments: default
+* Environment version: 1
+* Tags: dev: nguyenvietba...
+* Job notifications: No notifications
+* Git: Not configured
+* Permissions
+* Bao Nguyen: Is Owner
+* admins: Can Manage
+
+## Run Lakeflow Job and check Delta Table
+
+Jobs & Pipelines > [dev nguyenvietbao2902] [dev] bundle_1_job > Run now
+
+<img alt="image" src="https://github.com/user-attachments/assets/6be4be33-757e-427c-bb8d-3f50242e8cf2" />
+
+/Workspace/Users/nguyenvietbao2902@gmail.com/azure_databricks/bundle_1/src/Notebook_Query
+
+<img alt="image" src="https://github.com/user-attachments/assets/928bd2e5-a3f6-4201-8024-d693bb05aa2e" />
+
+## Test Auto Loader
+
+**Resume File Arrival trigger**
+
+Jobs & Pipelines > [dev nguyenvietbao2902] [dev] bundle_1_job > Schedules & Triggers > Resume
+
+File arrival: /Volumes/main/default/landing_volume/raw_sales/
+
+**Upload second JSON file to volume**
+
+/Volumes/main/default/landing_volume/raw_sales/sales_data_batch2.json
+
+Data\sales_data_batch2.json
+
+> {"order_id": "ORD-1004", "customer_id": "CUST-504", "amount": 450.00, "status": "COMPLETED", "transaction_timestamp": "2026-10-15T16:00:00Z"}
+> {"order_id": "ORD-1005", "customer_id": "CUST-505", "amount": 12.99, "status": "COMPLETED", "transaction_timestamp": "2026-10-15T16:05:00Z"}
+
+**Wait for 60 seconds and re-check Delta Table**
+
+<img alt="image" src="https://github.com/user-attachments/assets/42461378-a9a8-4c2f-9f38-5d4d53b588d5" />
+
