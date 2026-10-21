@@ -24,10 +24,14 @@ Microsoft Entra Application ID (also commonly referred to as the Client ID) is a
 An Access Connector for Azure Databricks is a first-party Azure resource (Microsoft.Databricks/accessConnectors) that acts as a secure bridge between Unity Catalog and your Azure resources (like ADLS Gen2 storage accounts).
 * It eliminates the need to manage secret keys, connection strings, or service principal client secrets inside Databricks.
 
+<img alt="image" src="https://github.com/user-attachments/assets/c7dbc362-ead0-450c-afdd-c33c6b3d99cb" />
+
 ## Unity Catalog Storage Credential
 
 A Unity Catalog Storage Credential is an administrative object in Databricks that encapsulates a long-term identity and its secret-free authentication mechanism to access cloud object storage (such as Azure Data Lake Storage Gen2, AWS S3, or Google Cloud Storage).
 * Rather than embedding storage keys, connection strings, or service principal client secrets into notebooks or configuration files, Unity Catalog abstracts authentication into this central security object.
+
+<img alt="image" src="https://github.com/user-attachments/assets/3e8510db-b38e-4da9-8c8a-7d18ac202aad" />
 
 ## Storage Account
 
