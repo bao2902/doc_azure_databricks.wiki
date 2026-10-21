@@ -138,8 +138,52 @@ Catalog > Create > Create a new credential
 
 <img alt="image" src="https://github.com/user-attachments/assets/47767b78-07ea-4864-922d-3e84f48c6f37" />
 
+## Step 4: Define External Location & Grant Unity Catalog Permissions
 
+SQL_1.dbquery.ipynb
 
+**1. Create External Location pointing to your container**
+
+> CREATE EXTERNAL LOCATION IF NOT EXISTS adls_landing_zone
+>   URL 'abfss://container2902@storageaccount2902.dfs.core.windows.net/'
+>   WITH (STORAGE CREDENTIAL uc_managed_identity_cred)
+>   COMMENT 'Landing zone for raw streaming data';
+
+**2. Create Schema under main catalog**
+
+> CREATE SCHEMA IF NOT EXISTS main.raw_data;
+
+**3. Create External Volume for landing raw files**
+
+> CREATE EXTERNAL VOLUME IF NOT EXISTS main.raw_data.landing_volume
+>   LOCATION 'abfss://container2902@storageaccount2902.dfs.core.windows.net/raw/'
+>   COMMENT 'Volume for incoming Auto Loader file landing';
+
+**4. Grant access to your Service Principal for automated ingestion**
+
+-- Grant access to DABs Automation Service Principal
+> GRANT READ VOLUME, WRITE VOLUME ON VOLUME main.raw_data.landing_volume TO `8e435886-0ca1-413e-ac9b-efee80116c60`;
+
+-- Grant access to User-Assigned Managed Identity Service Principal
+> GRANT READ VOLUME, WRITE VOLUME ON VOLUME main.raw_data.landing_volume TO `65395cb9-cda9-4150-97a1-239bb431cbde`;
+
+## Run Validation Test in Notebook
+
+Notebook_Temp.ipynb
+
+**Write test file to the landing volume**
+
+> dbutils.fs.put("/Volumes/main/raw_data/landing_volume/test.txt", "Unity Catalog integration successfully verified!", True)
+
+**Verify directory contents**
+
+> display(dbutils.fs.ls("/Volumes/main/raw_data/landing_volume/"))
+
+<img alt="image" src="https://github.com/user-attachments/assets/ff916801-7ec1-4143-ae02-10f8ad0e52db" />
+
+**Check Storage Account**
+
+<img alt="image" src="https://github.com/user-attachments/assets/1af02190-c6f8-45be-9395-2a0ee7a36ceb" />
 
 
 
