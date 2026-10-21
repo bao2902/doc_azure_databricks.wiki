@@ -19,6 +19,16 @@ Databricks Service Principal is an identity created in Databricks or linked from
 
 Microsoft Entra Application ID (also commonly referred to as the Client ID) is a unique, 36-character GUID assigned by Microsoft Entra ID (formerly Azure Active Directory) when an Application Registration or Service Principal is created.
 
+## Access Connector for Azure Databricks
+
+An Access Connector for Azure Databricks is a first-party Azure resource (Microsoft.Databricks/accessConnectors) that acts as a secure bridge between Unity Catalog and your Azure resources (like ADLS Gen2 storage accounts).
+* It eliminates the need to manage secret keys, connection strings, or service principal client secrets inside Databricks.
+
+## Unity Catalog Storage Credential
+
+A Unity Catalog Storage Credential is an administrative object in Databricks that encapsulates a long-term identity and its secret-free authentication mechanism to access cloud object storage (such as Azure Data Lake Storage Gen2, AWS S3, or Google Cloud Storage).
+* Rather than embedding storage keys, connection strings, or service principal client secrets into notebooks or configuration files, Unity Catalog abstracts authentication into this central security object.
+
 ## Storage Account
 
 An Azure Storage Account is a cloud container in Microsoft Azure that provides scalable, secure, and highly available cloud storage for data, files, and messaging.
@@ -87,7 +97,7 @@ Settings > Identity and access > Service principals > Add service principal
 
 ## Step 3: Create Unity Catalog Storage Credential
 
-**Grant Your Account Contributor Role on the Connector**
+**Grant Your Account Contributor Role on the Access Connector for Azure Databricks**
 
 > PS C:\Users\baovietnguyen\source_vscode\azure_databricks> az role assignment create --assignee "557a9a95-a904-455e-b972-680346470e23" --role "Contributor" --scope "/subscriptions/6cb6bca2-bf6d-4cd2-b720-bdb1592bc5c5/resourceGroups/databricks-rg-databricks-workspace-2902-02-ofucrrlwyhgz6/providers/Microsoft.Databricks/accessConnectors/unity-catalog-access-connector"
 > {
