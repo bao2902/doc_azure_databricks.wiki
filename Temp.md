@@ -1,4 +1,29 @@
 
+# Concepts
+
+## Databricks Managed Identity
+
+In Azure Databricks, a Managed Identity provides your Databricks workspace, clusters, and jobs with an automatically managed identity in Microsoft Entra ID (formerly Azure Active Directory).
+* By leveraging Managed Identities, Databricks can access external Azure resources—such as Azure Data Lake Storage Gen2 (ADLS Gen2), Azure SQL, or Azure Key Vault—without requiring developers to store client secrets, account keys, or tokens inside Databricks code or secrets managers.
+
+**Client ID**
+
+In Azure Databricks, the Managed Identity Client ID (also known as the Application ID) is the unique, 36-character GUID assigned by Microsoft Entra ID (formerly Azure AD) to identify a specific Managed Identity during authentication requests.
+
+## Storage Account
+
+An Azure Storage Account is a cloud container in Microsoft Azure that provides scalable, secure, and highly available cloud storage for data, files, and messaging.
+
+**Container**
+
+An Azure Storage Account Container is a logical directory within an Azure Storage Account that organizes and holds data objects (called Blobs).
+* Think of a Storage Account as a hard drive, and a Container as a top-level root folder on that drive. 
+
+**Storage Blob Data Contributor**
+
+Storage Blob Data Contributor is a built-in Azure Role-Based Access Control (RBAC) role that grants full read, write, and delete permissions to data stored within Azure Blob Storage containers and Azure Data Lake Storage Gen2 (ADLS Gen2).
+* It is the standard role assigned to Service Principals, Managed Identities, and data engineers who need to manage data files and Delta Lake tables in Databricks without having administrative control over the storage account itself.
+
 # Prerequisites
 
 ## Create Azure Databricks infrastructures
