@@ -85,8 +85,43 @@ Settings > Identity and access > Service principals > Add service principal
 * Microsoft Entra application ID: 65395cb9-cda9-4150-97a1-239bb431cbde
 * Service principal name: dbmanagedidentity
 
+## Step 3: Create Unity Catalog Storage Credential
 
+**Grant Your Account Contributor Role on the Connector**
 
+> PS C:\Users\baovietnguyen\source_vscode\azure_databricks> az role assignment create --assignee "557a9a95-a904-455e-b972-680346470e23" --role "Contributor" --scope "/subscriptions/6cb6bca2-bf6d-4cd2-b720-bdb1592bc5c5/resourceGroups/databricks-rg-databricks-workspace-2902-02-ofucrrlwyhgz6/providers/Microsoft.Databricks/accessConnectors/unity-catalog-access-connector"
+> {
+>   "condition": null,
+>   "conditionVersion": null,
+>   "createdBy": null,
+>   "createdOn": "2026-10-21T07:56:48.694322+00:00",
+>   "delegatedManagedIdentityResourceId": null,
+>   "description": null,
+>   "id": "/subscriptions/6cb6bca2-bf6d-4cd2-b720-bdb1592bc5c5/resourceGroups/databricks-rg-databricks-workspace-2902-02-ofucrrlwyhgz6/providers/Microsoft.Databricks/accessConnectors/unity-catalog-access-connector/providers/Microsoft.Authorization/roleAssignments/10c02c0e-d871-432e-9303-89f1465598ed",
+>   "name": "10c02c0e-d871-432e-9303-89f1465598ed",
+>   "principalId": "557a9a95-a904-455e-b972-680346470e23",
+>   "principalType": "User",
+>   "resourceGroup": "databricks-rg-databricks-workspace-2902-02-ofucrrlwyhgz6",
+>   "roleDefinitionId": "/subscriptions/6cb6bca2-bf6d-4cd2-b720-bdb1592bc5c5/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c",
+>   "scope": "/subscriptions/6cb6bca2-bf6d-4cd2-b720-bdb1592bc5c5/resourceGroups/databricks-rg-databricks-workspace-2902-02-ofucrrlwyhgz6/providers/Microsoft.Databricks/accessConnectors/unity-catalog-access-connector",
+>   "systemData": null,
+>   "type": "Microsoft.Authorization/roleAssignments",
+>   "updatedBy": "557a9a95-a904-455e-b972-680346470e23",
+>   "updatedOn": "2026-10-21T07:56:49.176327+00:00"
+> }
+
+<img alt="image" src="https://github.com/user-attachments/assets/9f5c06b0-620f-4bad-a4f1-76f471a05536" />
+
+**Create Unity Catalog Storage Credential**
+
+Catalog > Create > Create a new credential
+
+* Storage Credential
+* Credential Type: Azure Managed Identity
+* Credential name: uc_managed_identity_cred
+* Access connector ID: /subscriptions/6cb6bca2-bf6d-4cd2-b720-bdb1592bc5c5/resourceGroups/databricks-rg-databricks-workspace-2902-02-ofucrrlwyhgz6/providers/Microsoft.Databricks/accessConnectors/unity-catalog-access-connector
+
+<img alt="image" src="https://github.com/user-attachments/assets/47767b78-07ea-4864-922d-3e84f48c6f37" />
 
 
 
