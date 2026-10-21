@@ -53,14 +53,17 @@ Storage Blob Data Contributor is a built-in Azure Role-Based Access Control (RBA
 
 https://github.com/bao2902/doc_azure_databricks/wiki/1.-Create-Azure-Databricks-infrastructures
 
-## Get Managed Identity Name and Client ID
+## Get Subscription ID, Resource group, Managed Identity Name and Client ID
 
 <img alt="image" src="https://github.com/user-attachments/assets/cc3f4227-9950-4e91-aff8-90bdbc0876d2" />
 
 Managed Identity > dbmanagedidentity
 
+* Subscription ID: 6cb6bca2-bf6d-4cd2-b720-bdb1592bc5c5
+* Resource group: databricks-rg-databricks-workspace-2902-02-ofucrrlwyhgz6
 * Name: dbmanagedidentity
 * Client ID: 65395cb9-cda9-4150-97a1-239bb431cbde
+
 
 # Integrate Databricks workspace access with Microsoft Entra ID and Service Principals using Azure Managed Identities
 
