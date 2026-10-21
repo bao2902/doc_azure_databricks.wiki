@@ -172,7 +172,7 @@ SQL_1.dbquery.ipynb
 -- Grant access to User-Assigned Managed Identity Service Principal
 > GRANT READ VOLUME, WRITE VOLUME ON VOLUME main.raw_data.landing_volume TO `65395cb9-cda9-4150-97a1-239bb431cbde`;
 
-## Run Validation Test in Notebook
+## Step 5: Run Validation Test in Notebook
 
 Notebook_Temp.ipynb
 
