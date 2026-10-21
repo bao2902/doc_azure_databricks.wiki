@@ -62,6 +62,8 @@ Managed Identity > dbmanagedidentity
 * Name: dbmanagedidentity
 * Client ID: 65395cb9-cda9-4150-97a1-239bb431cbde
 
+# Integrate Databricks workspace access with Microsoft Entra ID and Service Principals using Azure Managed Identities
+
 ## Step 1: Assign Storage Role to Access Connector (Azure CLI)
 
 **Assign Storage Blob Data Contributor role to the Access Connector**
