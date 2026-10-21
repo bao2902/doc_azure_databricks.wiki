@@ -10,6 +10,15 @@ In Azure Databricks, a Managed Identity provides your Databricks workspace, clus
 
 In Azure Databricks, the Managed Identity Client ID (also known as the Application ID) is the unique, 36-character GUID assigned by Microsoft Entra ID (formerly Azure AD) to identify a specific Managed Identity during authentication requests.
 
+## Databricks Service Principal
+
+Databricks Service Principal is an identity created in Databricks or linked from Microsoft Entra ID (Azure AD) designed specifically for automated processes, applications, CI/CD pipelines, and background jobs.
+* Rather than using an individual human user's account (like bao2902@gmail.com) to run production workflows or deploy infrastructure, you use a Service Principal.
+
+**Microsoft Entra Application ID**
+
+Microsoft Entra Application ID (also commonly referred to as the Client ID) is a unique, 36-character GUID assigned by Microsoft Entra ID (formerly Azure Active Directory) when an Application Registration or Service Principal is created.
+
 ## Storage Account
 
 An Azure Storage Account is a cloud container in Microsoft Azure that provides scalable, secure, and highly available cloud storage for data, files, and messaging.
@@ -65,6 +74,16 @@ Managed Identity > dbmanagedidentity
 > }
 
 <img alt="image" src="https://github.com/user-attachments/assets/016281aa-99e6-4b28-8cd4-cdfbf42cec4e" />
+
+## Step 2: Add Service Principal in Databricks Account Console
+
+<img alt="image" src="https://github.com/user-attachments/assets/8d370d54-6f1d-4a22-8b71-f17705afd3cc" />
+
+Settings > Identity and access > Service principals > Add service principal
+
+* Management: Microsoft Entra ID managed
+* Microsoft Entra application ID: 65395cb9-cda9-4150-97a1-239bb431cbde
+* Service principal name: dbmanagedidentity
 
 
 
