@@ -119,6 +119,11 @@ Settings > Identity and access > Service principals > Add service principal
 
 ## Step 3: Create Unity Catalog Storage Credential
 
+**Get Your Account's Object ID**
+
+> PS C:\Users\baovietnguyen\source_vscode\azure_databricks> az ad signed-in-user show --query id --output tsv
+> 557a9a95-a904-455e-b972-680346470e23
+
 **Grant Your Account Contributor Role on the Access Connector for Azure Databricks**
 
 > PS C:\Users\baovietnguyen\source_vscode\azure_databricks> az role assignment create --assignee "557a9a95-a904-455e-b972-680346470e23" --role "Contributor" --scope "/subscriptions/6cb6bca2-bf6d-4cd2-b720-bdb1592bc5c5/resourceGroups/databricks-rg-databricks-workspace-2902-02-ofucrrlwyhgz6/providers/Microsoft.Databricks/accessConnectors/unity-catalog-access-connector"
