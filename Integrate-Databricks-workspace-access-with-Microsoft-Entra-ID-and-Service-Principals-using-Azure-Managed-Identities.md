@@ -40,6 +40,11 @@ A Unity Catalog Storage Credential is an administrative object in Databricks tha
 An External Location in Unity Catalog is a governance object that combines a Storage Credential with a specific cloud storage path (such as an ADLS Gen2 container path or AWS S3 bucket URI).
 * It defines where data can live in your cloud storage and how Unity Catalog authenticates to read or write data at that specific URI.
 
+**External Volume**
+
+An External Volume in Unity Catalog is a schema-level governance object that provides a unified, POSIX-like file path abstraction over a specific folder location within cloud object storage (such as ADLS Gen2, AWS S3, or Google Cloud Storage).
+* Unlike Managed Volumes (where Databricks manages the underlying path automatically), an External Volume is explicitly pointed to a custom directory path within an External Location.  
+
 ## Storage Account
 
 An Azure Storage Account is a cloud container in Microsoft Azure that provides scalable, secure, and highly available cloud storage for data, files, and messaging.
