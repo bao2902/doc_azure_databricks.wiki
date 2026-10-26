@@ -268,7 +268,7 @@ asset_name
 How should you complete the SQL statement? To answer, drag the appropriate values to the correct targets. Each value may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content.
 NOTE: Each correct selection is worth one point.
 
-### Values
+**Values**
 
 * `assets`
 * `CATALOG finance`
@@ -279,7 +279,7 @@ NOTE: Each correct selection is worth one point.
 
 ---
 
-### Answer Area
+**Answer Area**
 
 USE [ **CATALOG finance** ] ;
 
@@ -319,7 +319,6 @@ What should you do?
 * D. Configure a watermark for the streaming query.
 
 ## Question #9
-HOTSPOT
 You have an Azure Databricks workspace that is enabled for Unity Catalog and contains a managed Delta table named Table1.
 Table1 is written by batch jobs every hour and is queried frequently by filtering two columns named CustomerId and EventDate.
 You expect Table1 to grow significantly over time.
@@ -328,7 +327,7 @@ You need to keep query performance consistent as Table1 grows. The solution must
 What should you include in the solution? To answer, select the appropriate options in the answer area.
 NOTE: Each correct selection is worth one point.
 
-### Answer Area
+**Answer Area**
 
 To optimize query performance, implement:
 * **Liquid clustering**
