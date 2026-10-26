@@ -376,3 +376,27 @@ To optimize updates and deletions:
 * Reducing Write Amplification: Standard Delta Lake operations rewrite entire data files whenever a single row is updated or deleted.
 * Lightweight Soft-Deletes: Deletion vectors optimize UPDATE and DELETE commands by recording soft-deletes in small secondary bitmap files rather than rewriting full Parquet data files. This minimizes compute time and write I/O during compliance requests (e.g., GDPR/CCPA deletions).
 
+## Question #10
+You have an Azure Databricks workspace that contains a cluster named Cluster1.
+Performance monitoring shows that Cluster1 is consistently overprovisioned for its batch workload:
+CPU utilization remains below 20 percent, including peak processing periods.
+The workload is highly predictable and does not spike.
+The current node type already meets the workload requirements.
+You need to reduce compute costs without increasing job duration.
+What should you do?
+
+* A. Enable Photon acceleration.
+* B. Configure Cluster1 to use a larger node type.
+* C. Decrease the autotermination timeout of Cluster1.
+* **D. Disable autoscaling and reduce the number of worker nodes. **
+
+**Key Technical Justification**
+* Overprovisioned Compute: The cluster's CPU utilization stays below 20%, even during peak periods, indicating that too many worker nodes are allocated for the actual processing load.
+* Predictable Workload: Because the workload is predictable and does not experience unexpected spikes, dynamic worker scaling is unnecessary.
+* Right-Sizing Workers: Disabling autoscaling and reducing the fixed worker node count directly reduces the active Virtual Machine (VM) overhead and Databricks Units (DBU) consumption without affecting job duration, as the remaining nodes have ample head-room to process the load.
+
+
+
+
+
+
