@@ -1,5 +1,30 @@
+# Concepts
 
-Question #1 (Topic: Topic 1, Set up and configure an Azure Databricks environment )Topic 1
+## Photon
+
+Databricks Photon is a high-performance, native query engine designed to significantly accelerate Apache Spark SQL and DataFrame workloads. Re-engineered from the ground up in C++ (replacing the standard Java Virtual Machine / JVM execution layer), Photon delivers faster query execution while remaining completely compatible with standard Spark APIs.
+
+```text
+              +-----------------------------------+
+              | Apache Spark / Databricks Runtime |
+              |      (Query Planning & DAG)       |
+              +-----------------------------------+
+                                |
+               Does the operation support Photon?
+                                |
+                   +------------+------------+
+                   |                         |
+              [ YES ]                     [ NO ]
+                   |                         |
+       +-----------------------+   +-------------------+
+       |     Photon Engine     |   |   JVM / Spark     |
+       |  (Native C++ / SIMD)  |   | (Fallback Execution)|
+       +-----------------------+   +-------------------+
+```
+
+# Questions and Answers
+
+## Question #1 Set up and configure an Azure Databricks environment
 
 This is a case study. Case studies are not timed separately from other exam sections. You can use as much exam time as you would like to complete each case study. However, there might be additional case studies or other exam sections. Manage your time to ensure that you can complete all the exam sections in the time provided. Pay attention to the Exam Progress at the top of the screen so you have sufficient time to complete any exam sections that follow this case study.
 
@@ -112,7 +137,7 @@ Standardize data definitions across development teams.
 You need to configure compute for the ingestion of telemetry data. The solution must meet the data ingestion and processing requirements.
 What should you do?
 
-A. Move the ingestion pipelines to shared compute.
-B. Enable Photon acceleration for a job compute cluster. Most Voted
-C. Increase an all-purpose cluster to a larger fixed node type.
-D. Disable autoscaling for a job compute cluster.
+* A. Move the ingestion pipelines to shared compute.
+* B. Enable Photon acceleration for a job compute cluster. Most Voted
+* C. Increase an all-purpose cluster to a larger fixed node type.
+* D. Disable autoscaling for a job compute cluster.
