@@ -146,9 +146,21 @@ You need to configure compute for the ingestion of telemetry data. The solution 
 What should you do?
 
 * A. Move the ingestion pipelines to shared compute.
-* B. Enable Photon acceleration for a job compute cluster. Most Voted
+* **B. Enable Photon acceleration for a job compute cluster.**
 * C. Increase an all-purpose cluster to a larger fixed node type.
 * D. Disable autoscaling for a job compute cluster.
+
+**Key Requirement Mapping & Explanation**
+
+Production Workload Isolation & Non-Interactive Requirement:
+* Requirement: "Production ingestion workloads must run as scheduled, non-interactive pipelines rather than on shared interactive development clusters."
+* Requirement: "Prevent development activity from affecting production pipelines."
+* Application: Production ingestion must move off shared interactive all-purpose clusters (eliminating options A and C) and run on dedicated, non-interactive Job Compute Clusters.
+
+High-Performance Streaming Ingestion & Cost Optimization:
+* Requirement: "Telemetry pipelines fall behind during peak loads."
+* Requirement: "Auto-scale ingestion pipelines to handle bursty workloads."
+* Application: High-frequency JSON telemetry streaming from Event Hubs and file sinks requires high CPU throughput for parsing and writing to Delta tables (telemetry.raw_events). Photon acceleration uses native C++ vectorized execution to dramatically accelerate streaming ingestion, state handling, and Delta writes under bursty peak loads while maintaining lower execution runtimes.
 
 ## Question #2
 You have an Azure Databricks workspace.
