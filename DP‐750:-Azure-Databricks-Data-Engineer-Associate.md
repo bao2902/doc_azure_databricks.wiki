@@ -339,4 +339,11 @@ To optimize updates and deletions:
 * **Enable deletion vectors.**
 * Run the VACUUM command after each batch load.
 
+**Technical Justification**
+1. Query Performance Optimization: Liquid Clustering
+* Flexibility & High Cardinality: Traditional partitioning creates rigid file layouts and suffers from small file issues or partition skew when partition keys change or grow large. Z-ordering requires frequent and costly manual re-sorting.
+* Databricks Recommendation: Liquid clustering replaces both partitioning and Z-Ordering. It allows clustering on multiple columns (such as CustomerId and EventDate), dynamically adjusts as data grows, and avoids the need to rewrite historical data files during cluster adjustments.
+2. Update & Deletion Optimization: Enable Deletion Vectors
+* Reducing Write Amplification: Standard Delta Lake operations rewrite entire data files whenever a single row is updated or deleted.
+* Lightweight Soft-Deletes: Deletion vectors optimize UPDATE and DELETE commands by recording soft-deletes in small secondary bitmap files rather than rewriting full Parquet data files. This minimizes compute time and write I/O during compliance requests (e.g., GDPR/CCPA deletions).
 
