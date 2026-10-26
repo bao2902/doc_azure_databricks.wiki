@@ -227,5 +227,17 @@ Answer
 * AreaAutomatically add and remove worker nodes: Autoscaling   
 * Automatically shut down: Auto termination
 
+## Question #4
+You have an Azure Databricks workspace that is attached to a Unity Catalog metastore named metastore1, metastore1 contains a catalog named catalog1.
+You need to create a new schema named schema2 that meets the following requirements:
+Is contained in catalog1
+Uses abfss://container@storageaccount.dfs.core.windows.net/data as the managed location
+Which SQL statement should you execute?
+
+* A. CREATE SCHEMA catalog1.schema2 LOCATION ‘abfss://container@storageaccount.dfs.core.windows.net/data’;
+* **B. CREATE SCHEMA catalog1.schema2 MANAGED LOCATION ‘abfss://container@storageaccount.dfs.core.windows.net/data’;**
+* C. CREATE CATALOG schema2 MANAGED LOCATION ‘abfss://container@storageaccount.dfs.core.windows.net/data’;
+* D. CREATE SCHEMA catalog1.schema2 WITH DBPROPERTIES (LOCATION-’abfss://container@storageaccount.dfs.core.windows.net/data’);
+
 
 
