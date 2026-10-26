@@ -250,4 +250,7 @@ What should you do?
 * **C. Upload the libraries to Workspace1 and install the libraries on Cluster1.**
 * D. Install the libraries on Cluster1 and manually restart the cluster.
 
+Key Technical Justification
+* Governance & Unity Catalog Integration: In Databricks environments governed by Unity Catalog, managing dependencies as centralized workspace artifacts (workspace files, volumes, or workspace-level libraries) provides unified access control, lineage, and auditability.
+* Centralized Lifecycle Management: Uploading the library package directly to the workspace allows administrators and data engineers to manage permissions via Unity Catalog/workspace RBAC and centrally attach/install the library to Cluster1 through the compute interface.
 
