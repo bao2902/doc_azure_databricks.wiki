@@ -41,7 +41,7 @@ Overview
 Company Information
 * Contoso, Inc. is a renewable energy provider that operates solar and wind farms across North America.
 
-**Existing Environment**
+### Existing Environment
 
 Azure Environment
 * Contoso has a single Azure Databricks workspace named Workspace1 in the West US Azure region. Workspace1 is enabled for Unity Catalog.
@@ -61,7 +61,7 @@ Contoso ingests the following operational and business data:
 * External weather data: Hourly weather forecasts are retrieved from a REST API and written to the Data Lake Storage Gen2 accounts.
 * ERP data: Daily CSV extracts of 50 to 100 GB contain equipment metadata, work orders, and purchase order information.
 
-**Problem Statements**
+### Problem Statements
 
 The company’s existing analytics environment has several issues:
 
