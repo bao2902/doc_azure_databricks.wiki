@@ -239,6 +239,10 @@ Which SQL statement should you execute?
 * C. CREATE CATALOG schema2 MANAGED LOCATION ‘abfss://container@storageaccount.dfs.core.windows.net/data’;
 * D. CREATE SCHEMA catalog1.schema2 WITH DBPROPERTIES (LOCATION-’abfss://container@storageaccount.dfs.core.windows.net/data’);
 
+Key Technical Justification
+* Unity Catalog Syntax for Managed Storage: In Databricks Unity Catalog, specifying a dedicated cloud storage path for a schema's managed tables requires the MANAGED LOCATION clause.
+* Catalog and Schema Namespace Qualification: To create schema2 inside catalog1, the full two-tier namespace catalog1.schema2 is specified in the CREATE SCHEMA DDL statement.
+
 ## Question #5
 You have an Azure Databricks workspace named Workspace1.
 You create a compute cluster named Cluster1 that will be used to ingest data.
