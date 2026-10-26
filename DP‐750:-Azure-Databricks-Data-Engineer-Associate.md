@@ -30,10 +30,13 @@ Lakeflow Spark Declarative Pipelines (SDP)—formerly known as Delta Live Tables
 
 ### 1. Classification by Cluster Purpose & Lifecycle
 
+### 1. Classification by Cluster Purpose & Lifecycle
+
 | Cluster Type | Use Case & Characteristics | Cost Profile |
 | :--- | :--- | :--- |
-| **All-Purpose Clusters**[cite: 4] | Designed for interactive development, collaborative exploration, and running code inside notebooks. They are shared across multiple users and remain active until manually stopped or terminated by an idle timer.[cite: 4] | **Higher DBU Cost** (interactive billing rate). Best kept for DEV/TEST environments.[cite: 4] |
-| **Job Clusters (Ephemeral)**[cite: 4] | Created automatically by Databricks Workflows (Jobs) when a job starts, and terminated immediately upon completion.[cite: 4] | **Lower DBU Cost** (~50% cheaper DBU rate compared to All-Purpose). Optimal for production ETL/ELT pipelines.[cite: 4] |
+| **All-Purpose Clusters** | Designed for interactive development, collaborative exploration, and running code inside notebooks. They are shared across multiple users and remain active until manually stopped or terminated by an idle timer. | **Higher DBU Cost** (interactive billing rate). Best kept for DEV/TEST environments. |
+| **Job Clusters (Ephemeral)** | Created automatically by Databricks Workflows (Jobs) when a job starts, and terminated immediately upon job completion. Isolated to a single job execution. | **Lower DBU Cost** (~50% cheaper DBU rate compared to All-Purpose). Optimal for production ETL/ELT pipelines. |
+| **Serverless Compute** | Managed entirely by Databricks. Eliminates cluster setup overhead (driver/worker node selection, init scripts, OS tuning) and instantly provisions compute on demand. | **Usage-Based (Per Second)**. Zero idle costs, instant startup, minimal operational management effort. |
 
 # Topic 1: Set up and configure an Azure Databricks environment
 
