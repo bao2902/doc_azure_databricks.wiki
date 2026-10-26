@@ -388,13 +388,40 @@ What should you do?
 * A. Enable Photon acceleration.
 * B. Configure Cluster1 to use a larger node type.
 * C. Decrease the autotermination timeout of Cluster1.
-* **D. Disable autoscaling and reduce the number of worker nodes. **
+* **D. Disable autoscaling and reduce the number of worker nodes.**
 
 **Key Technical Justification**
 * Overprovisioned Compute: The cluster's CPU utilization stays below 20%, even during peak periods, indicating that too many worker nodes are allocated for the actual processing load.
 * Predictable Workload: Because the workload is predictable and does not experience unexpected spikes, dynamic worker scaling is unnecessary.
 * Right-Sizing Workers: Disabling autoscaling and reducing the fixed worker node count directly reduces the active Virtual Machine (VM) overhead and Databricks Units (DBU) consumption without affecting job duration, as the remaining nodes have ample head-room to process the load.
 
+## Question #11
+You have an Azure Databricks workspace.
+You are creating a Lakeflow Spark Declarative Pipelines (SDP) pipeline that scales automatically.
+You need to configure compute for the pipeline. The solution must minimize operational costs and administrative effort.
+What should you use?
+
+* **A. serverless compute**
+* B. a single-node, all-purpose cluster
+* C. an all-purpose cluster that uses autoscaling
+* D. an existing SQL warehouse
+* E. a job cluster that uses autoscaling
+
+**Key Technical Justification**
+* Zero Administrative Effort: Serverless compute for pipelines (including Delta Live Tables / Lakeflow Spark Declarative Pipelines) eliminates the need to configure, tune, or manage underlying virtual machines, driver/worker node sizes, initialization scripts, or cloud quotas.
+* Minimal Operational Costs: Serverless compute provisions resources instantly on-demand and scales dynamically per pipeline execution. It charges strictly for actual compute time down to the second, avoiding idle compute costs and execution delays associated with cluster cold-starts.
+
+## Question #12
+You have an Azure Databricks solution that was developed by multiple engineers and deployed to development, test, and production environments.
+You need to implement an application lifecycle management (ALM) process that meets the following requirements:
+Deploys and provides source control for Databricks notebooks, workflows, and jobs in a consistent and repeatable way
+Parameterizes the target deployment environment
+What should you include in the solution?
+
+* A. the export and import of Databricks workspaces
+* B. Databricks resources managed by using the Databricks Terraform provider
+* C. Git folders and manual promotion
+* **D. Declarative Automation Bundles in Git**
 
 
 
