@@ -224,7 +224,7 @@ Options
 * The driver node type   
 
 Answer 
-* AreaAutomatically add and remove worker nodes: Autoscaling   
+* Automatically add and remove worker nodes: Autoscaling   
 * Automatically shut down: Auto termination
 
 ## Question #4
@@ -257,4 +257,66 @@ What should you do?
 Key Technical Justification
 * Governance & Unity Catalog Integration: In Databricks environments governed by Unity Catalog, managing dependencies as centralized workspace artifacts (workspace files, volumes, or workspace-level libraries) provides unified access control, lineage, and auditability.
 * Centralized Lifecycle Management: Uploading the library package directly to the workspace allows administrators and data engineers to manage permissions via Unity Catalog/workspace RBAC and centrally attach/install the library to Cluster1 through the compute interface.
+
+## Question #6
+DRAG DROP
+You have an Azure Databricks workspace that is enabled for Unity Catalog and contains a catalog named finance, finance contains two schemas named default and procurement.
+You need to create a table named assets in the procurement schema, assets must contain the following columns:
+asset_id
+asset_type
+asset_name
+How should you complete the SQL statement? To answer, drag the appropriate values to the correct targets. Each value may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
+
+### Values
+
+* `assets`
+* `CATALOG finance`
+* `CATALOG hive_metastore`
+* `finance`
+* `SCHEMA procurement`
+* `TABLE assets`
+
+---
+
+### Answer Area
+
+USE [ **CATALOG finance** ] ;
+
+USE [ **SCHEMA procurement** ] ;
+
+CREATE [ **TABLE assets** ] (
+    asset_id INT,
+    asset_name STRING,
+    asset_type STRING
+) ;
+
+## Question #7
+You have an Azure Databricks workspace that contains an all-purpose cluster named Cluster1.
+You need to configure Cluster1 to meet the following requirements:
+Scale up automatically when workloads increase
+Scale down automatically when workloads decrease
+Minimize costs
+Which two actions should you perform? Each correct answer presents part of the solution.
+NOTE: Each correct selection is worth one point.
+
+* A. Disable Photon acceleration.
+* **B. Enable autoscaling for Cluster1.**
+* C. Apply a compute policy that enables users to manage the cluster settings.
+* D. Specify a fixed number of workers.
+* **E. Configure Cluster1 to terminate after 30 minutes of inactivity.**
+
+## Question #8
+You have an Azure Databricks workspace that is enabled for Unity Catalog.
+You have an Apache Spark Structured Streaming job that writes data to a Delta table.
+After the cluster restarts, the streaming job reprocesses previously ingested data.
+You need to prevent the streaming job from reprocessing the data after the cluster restarts.
+What should you do?
+
+* **A. Configure a checkpoint location for the streaming query.**
+* B. Increase the trigger interval of the streaming query.
+* C. Enable change data feed (CDF) for the target table.
+* D. Configure a watermark for the streaming query.
+
+
 
