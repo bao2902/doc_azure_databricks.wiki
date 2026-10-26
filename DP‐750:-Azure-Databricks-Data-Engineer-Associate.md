@@ -26,6 +26,21 @@ Databricks Photon is a high-performance, native query engine designed to signifi
 Lakeflow Spark Declarative Pipelines (SDP)—formerly known as Delta Live Tables (DLT)—is Databricks' unified, declarative framework for building, testing, and deploying scalable data processing pipelines.
 * Instead of manually orchestrating task dependencies, writing procedural glue code, or managing complex state handling, SDP allows data engineers to declare the desired target tables and transformation logic using PySpark or SQL. The underlying engine then automatically manages execution, orchestration, error handling, and infrastructure.
 
+## Compute Cluster Types
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Cluster Type | Use Case & Characteristics | Cost Profile
+-- | -- | --
+All-Purpose Clusters | Designed for interactive development, collaborative exploration, and running code inside notebooks. They are shared across multiple users and remain active until manually stopped or terminated by an idle timer. | Higher DBU Cost (interactive billing rate). Best kept for DEV/TEST environments.
+Job Clusters (Ephemeral) | Created automatically by Databricks Workflows (Jobs) when a job starts, and terminated immediately upon job completion. Isolated to a single job execution. | Lower DBU Cost (~50% cheaper DBU rate compared to All-Purpose). Optimal for production ETL/ELT pipelines.
+Serverless Compute | Managed entirely by Databricks. Eliminates cluster setup overhead (driver/worker node selection, init scripts, OS tuning) and instantly provisions compute on demand. | Usage-Based (Per Second). Zero idle costs, instant startup, minimal operational management effort.
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
 # Topic 1: Set up and configure an Azure Databricks environment
 
 ## Question #1
@@ -175,10 +190,28 @@ What should you use?
 
 Why Option C is correct: For production pipelines—including Lakeflow Spark Declarative Pipelines (DLT)—using an autoscaling Job Cluster provides the best balance of cost optimization and operational efficiency. Job clusters are ephemeral (automatically provisioned when the pipeline starts and terminated when it finishes), charged at a significantly lower DBU rate than All-Purpose clusters, and dynamically adjust node counts up and down based on data processing demand.
 
+## Question #3
 
+DRAG DROP
+You have an Azure Databricks workspace that contains an all-purpose compute cluster named Cluster1. Cluser1 is used for interactive development.
+You need to configure Cluster1 to meet the following requirements:
+Automatically add and remove worker nodes based on workload demand.
+Automatically shut down when the cluster has been idle for a specific period.
+What should you configure for each requirement? To answer, drag the appropriate options to the correct requirements. Each option may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content.
+NOTE: Each correct selection is worth one point.
 
+Options
+* Auto termination   
+* Autoscaling   
+* Max workers   
+* Min workers   
+* Photon acceleration   
+* Spot instances   
+* The driver node type   
 
-
+Answer 
+* AreaAutomatically add and remove worker nodes: Autoscaling   
+* Automatically shut down: Auto termination
 
 
 
