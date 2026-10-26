@@ -55,6 +55,35 @@ Multi-Node (Standard / Distributed) Clusters
 * Auto Termination: Automatically shuts down interactive (All-Purpose) clusters after a defined duration of inactivity (e.g., 60 or 120 minutes) to avoid runaway cloud bills.
 * Spot Instances (Preemptible VMs): Utilizes discounted, unallocated cloud VM capacity for worker nodes to reduce compute infrastructure costs by up to 80% (recommended primarily for non-critical or fault-tolerant batch workloads).
 
+## Liquid Clustering
+
+Delta Lake Liquid Clustering is Databricks' next-generation data layout strategy that simplifies data management and significantly optimizes query performance. It replaces traditional Hive-style table partitioning and Z-Ordering with a dynamic, flexible clustering mechanism.
+
+**Key Concepts**
+* Dynamic Data Layout: Unlike traditional partitioning—which locks a table into a rigid physical directory hierarchy (e.g., /year=2024/month=05/)—Liquid Clustering dynamically groups data based on clustering key values without altering physical directory structures.
+* Flexible Clustering Keys: You can define clustering keys on high-cardinality columns, low-cardinality columns, or combinations of both (e.g., CLUSTER BY (CustomerId, EventDate)).
+* Incremental Optimization: Running the OPTIMIZE command on a liquid-clustered table only re-clusters newly appended or un-clustered data incrementally, eliminating the need to re-sort entire historical partitions or rewrite full tables (a major drawback of Z-Ordering).
+* Key Redefinition Without Data Rewrites: You can change or alter the clustering keys on an existing table (ALTER TABLE ... CLUSTER BY (...)) without having to rewrite past historical data. Only future data and subsequent OPTIMIZE runs will adopt the new clustering layout.
+
+## Deletion Vectors
+
+Deletion Vectors are an advanced Delta Lake storage feature designed to significantly speed up row-level modifications—specifically UPDATE, DELETE, and MERGE statements—by eliminating the heavy read/write overhead traditionally associated with Delta Lake tables.
+
+**The Problem: Legacy Delta Writes (Copy-on-Write)**
+Without Deletion Vectors, Delta Lake relies on a Copy-on-Write mechanism to perform updates or deletions:
+* If a single row in a 1 GB Parquet file needs to be updated or deleted, Spark must read the entire 1 GB file.
+* Spark filters out or modifies the single targeted row.
+* Spark writes out a brand-new 1 GB Parquet file.
+* The Delta transaction log is updated to point to the new file and mark the old file as soft-deleted.
+This causes massive write amplification, high compute costs, and slow processing times during frequent update or deletion workloads (such as GDPR compliance requests or frequent incremental updates).
+
+**The Solution: Deletion Vectors**
+With Deletion Vectors enabled:
+* When a row is deleted or updated, Spark does not rewrite the underlying Parquet data file.   
+* Instead, it writes a tiny secondary bitmap file called a Deletion Vector.   
+* This small file records the exact positional offsets of the deleted or updated rows in the original Parquet file.   
+* During Queries: When a query reads the table, Spark reads the original Parquet file and applies the Deletion Vector inline, skipping the deleted/invalid rows automatically. 
+
 # Topic 1: Set up and configure an Azure Databricks environment
 
 ## Question #1
