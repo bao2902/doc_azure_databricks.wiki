@@ -423,7 +423,34 @@ What should you include in the solution?
 * C. Git folders and manual promotion
 * **D. Declarative Automation Bundles in Git**
 
+## Question #13
+HOTSPOT
+You have an Azure Databricks workspace that contains a cluster named Cluster1.
+Cluster1 has the following characteristics:
+Configured as a single node cluster
+Uses a general purpose virtual machine node type
+The cluster runtime environment has the following configurations:
+Uses Databricks Runtime for Machine Learning (Databricks Runtime ML)
+Includes common machine learning libraries
+Supports Python workloads
+For each of the following statements, select Yes if the statement is true. Otherwise, select No.
+NOTE: Each correct selection is worth one point.
 
+### Answer Area
+
+| Statements | Yes | No |
+| :--- | :---: | :---: |
+| Cluster1 can be used to train deep learning models that require GPU acceleration. | ☐ | ☒ |
+| Cluster1 can distribute machine learning workloads across multiple nodes. | ☐ | ☒ |
+| Cluster1 can run Python workloads that rely on preinstalled machine learning libraries. | ☒ | ☐ |
+
+**Technical Justification**
+Cluster1 can be used to train deep learning models that require GPU acceleration: No
+* Reason: Cluster1 is configured with a General Purpose virtual machine node type (such as Standard_DS3_v2). GPU-accelerated workloads require GPU-enabled VM node types (e.g., NC-series or ND-series instances).
+Cluster1 can distribute machine learning workloads across multiple nodes: No
+* Reason: Cluster1 is explicitly configured as a Single-Node cluster. Single-node clusters consist of a single VM acting as both driver and worker, meaning Spark execution cannot be distributed across multiple worker nodes.
+Cluster1 can run Python workloads that rely on preinstalled machine learning libraries: Yes
+* Reason: The cluster uses Databricks Runtime for Machine Learning (Databricks Runtime ML), which comes pre-packaged with popular open-source ML libraries (such as scikit-learn, PyTorch, TensorFlow, pandas, and numpy) and supports Python workloads natively.
 
 
 
