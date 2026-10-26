@@ -21,10 +21,14 @@ Databricks Photon is a high-performance, native query engine designed to signifi
        |  (Native C++ / SIMD)  |   | (Fallback Execution)|
        +-----------------------+   +-------------------+
 ```
+## Lakeflow Spark Declarative Pipelines (SDP)
 
-# Questions and Answers
+Lakeflow Spark Declarative Pipelines (SDP)—formerly known as Delta Live Tables (DLT)—is Databricks' unified, declarative framework for building, testing, and deploying scalable data processing pipelines.
+* Instead of manually orchestrating task dependencies, writing procedural glue code, or managing complex state handling, SDP allows data engineers to declare the desired target tables and transformation logic using PySpark or SQL. The underlying engine then automatically manages execution, orchestration, error handling, and infrastructure.
 
-## Question #1 Set up and configure an Azure Databricks environment
+# Topic 1: Set up and configure an Azure Databricks environment
+
+## Question #1
 
 This is a case study. Case studies are not timed separately from other exam sections. You can use as much exam time as you would like to complete each case study. However, there might be additional case studies or other exam sections. Manage your time to ensure that you can complete all the exam sections in the time provided. Pay attention to the Exam Progress at the top of the screen so you have sufficient time to complete any exam sections that follow this case study.
 
@@ -145,3 +149,24 @@ What should you do?
 * B. Enable Photon acceleration for a job compute cluster. Most Voted
 * C. Increase an all-purpose cluster to a larger fixed node type.
 * D. Disable autoscaling for a job compute cluster.
+
+## Question #2
+You have an Azure Databricks workspace.
+You are creating a Lakeflow Spark Declarative Pipelines (SDP) pipeline that scales automatically.
+You need to configure compute for the pipeline. The solution must minimize operational costs and effort.
+What should you use?
+
+* A. the existing SQL warehouse
+* B. an all-purpose cluster that uses autoscaling
+* **C. a job cluster that uses autoscaling**
+* D. a single-node, all-purpose cluster
+
+Why Option C is correct: For production pipelines—including Lakeflow Spark Declarative Pipelines (DLT)—using an autoscaling Job Cluster provides the best balance of cost optimization and operational efficiency. Job clusters are ephemeral (automatically provisioned when the pipeline starts and terminated when it finishes), charged at a significantly lower DBU rate than All-Purpose clusters, and dynamically adjust node counts up and down based on data processing demand.
+
+
+
+
+
+
+
+
