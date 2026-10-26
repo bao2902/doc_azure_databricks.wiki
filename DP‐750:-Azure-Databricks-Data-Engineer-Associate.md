@@ -28,15 +28,32 @@ Lakeflow Spark Declarative Pipelines (SDP)—formerly known as Delta Live Tables
 
 ## Compute Cluster Types
 
-### 1. Classification by Cluster Purpose & Lifecycle
-
-### 1. Classification by Cluster Purpose & Lifecycle
+**1. Classification by Cluster Purpose & Lifecycle**
 
 | Cluster Type | Use Case & Characteristics | Cost Profile |
 | :--- | :--- | :--- |
 | **All-Purpose Clusters** | Designed for interactive development, collaborative exploration, and running code inside notebooks. They are shared across multiple users and remain active until manually stopped or terminated by an idle timer. | **Higher DBU Cost** (interactive billing rate). Best kept for DEV/TEST environments. |
 | **Job Clusters (Ephemeral)** | Created automatically by Databricks Workflows (Jobs) when a job starts, and terminated immediately upon job completion. Isolated to a single job execution. | **Lower DBU Cost** (~50% cheaper DBU rate compared to All-Purpose). Optimal for production ETL/ELT pipelines. |
 | **Serverless Compute** | Managed entirely by Databricks. Eliminates cluster setup overhead (driver/worker node selection, init scripts, OS tuning) and instantly provisions compute on demand. | **Usage-Based (Per Second)**. Zero idle costs, instant startup, minimal operational management effort. |
+
+**2. Classification by Architecture / Node Composition**
+
+Single-Node Clusters
+* Structure: Consists of a single VM instance acting as both the Driver and Worker node.
+* Characteristics: No distributed computing overhead, no worker-to-worker network latency.
+* When to Use: Small non-distributed workloads, single-threaded Python/pandas scripts, light testing, or machine learning models that fit on a single machine.
+
+Multi-Node (Standard / Distributed) Clusters
+* Structure: Consists of one Driver Node (which manages the SparkContext, coordinates task scheduling, and collects execution metrics) and one or more Worker Nodes (which execute the actual Spark tasks/RDD partitions).
+* Characteristics: Scales horizontally across multiple worker instances. Supports dynamic Autoscaling within defined limits (Min Workers and Max Workers).
+* When to Use: Production ETL pipelines, large-scale data engineering tasks, streaming workloads, and distributed machine learning across large datasets.
+
+**3. Key Compute Configuration Toggles**
+
+* Photon Acceleration: Enables Databricks' vectorized native C++ query engine to accelerate SQL, PySpark, and Delta Lake execution.
+* Autoscaling: Automatically adds or removes worker nodes based on real-time execution metrics and load spikes.
+* Auto Termination: Automatically shuts down interactive (All-Purpose) clusters after a defined duration of inactivity (e.g., 60 or 120 minutes) to avoid runaway cloud bills.
+* Spot Instances (Preemptible VMs): Utilizes discounted, unallocated cloud VM capacity for worker nodes to reduce compute infrastructure costs by up to 80% (recommended primarily for non-critical or fault-tolerant batch workloads).
 
 # Topic 1: Set up and configure an Azure Databricks environment
 
