@@ -318,5 +318,26 @@ What should you do?
 * C. Enable change data feed (CDF) for the target table.
 * D. Configure a watermark for the streaming query.
 
+## Question #9
+HOTSPOT
+You have an Azure Databricks workspace that is enabled for Unity Catalog and contains a managed Delta table named Table1.
+Table1 is written by batch jobs every hour and is queried frequently by filtering two columns named CustomerId and EventDate.
+You expect Table1 to grow significantly over time.
+The rows in Table1 are frequently updated and deleted to support compliance requests.
+You need to keep query performance consistent as Table1 grows. The solution must minimize update and deletion effort.
+What should you include in the solution? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+
+### Answer Area
+
+To optimize query performance, implement:
+* **Liquid clustering**
+* Partitioning
+* Z-ordering
+
+To optimize updates and deletions:
+* Disable deletion vectors.
+* **Enable deletion vectors.**
+* Run the VACUUM command after each batch load.
 
 
