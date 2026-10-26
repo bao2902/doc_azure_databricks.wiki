@@ -445,10 +445,13 @@ NOTE: Each correct selection is worth one point.
 | Cluster1 can run Python workloads that rely on preinstalled machine learning libraries. | ☒ | ☐ |
 
 **Technical Justification**
+
 Cluster1 can be used to train deep learning models that require GPU acceleration: No
 * Reason: Cluster1 is configured with a General Purpose virtual machine node type (such as Standard_DS3_v2). GPU-accelerated workloads require GPU-enabled VM node types (e.g., NC-series or ND-series instances).
+
 Cluster1 can distribute machine learning workloads across multiple nodes: No
 * Reason: Cluster1 is explicitly configured as a Single-Node cluster. Single-node clusters consist of a single VM acting as both driver and worker, meaning Spark execution cannot be distributed across multiple worker nodes.
+
 Cluster1 can run Python workloads that rely on preinstalled machine learning libraries: Yes
 * Reason: The cluster uses Databricks Runtime for Machine Learning (Databricks Runtime ML), which comes pre-packaged with popular open-source ML libraries (such as scikit-learn, PyTorch, TensorFlow, pandas, and numpy) and supports Python workloads natively.
 
