@@ -239,5 +239,15 @@ Which SQL statement should you execute?
 * C. CREATE CATALOG schema2 MANAGED LOCATION ‘abfss://container@storageaccount.dfs.core.windows.net/data’;
 * D. CREATE SCHEMA catalog1.schema2 WITH DBPROPERTIES (LOCATION-’abfss://container@storageaccount.dfs.core.windows.net/data’);
 
+## Question #5
+You have an Azure Databricks workspace named Workspace1.
+You create a compute cluster named Cluster1 that will be used to ingest data.
+You need to install the required libraries on Cluster1. The solution must use Unity Catalog for access control.
+What should you do?
+
+* A. Install the libraries by using pip3.
+* B. Create a custom dependency management script and run the script from a Databricks notebook.
+* **C. Upload the libraries to Workspace1 and install the libraries on Cluster1.**
+* D. Install the libraries on Cluster1 and manually restart the cluster.
 
 
