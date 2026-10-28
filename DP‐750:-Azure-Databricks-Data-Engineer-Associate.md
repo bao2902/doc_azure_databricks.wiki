@@ -596,8 +596,40 @@ To grant read/write access to `account1` while adhering to the **principle of le
 3. **Register the access connector as a storage credential in metastore1:**
 In Unity Catalog, storage credentials are owned and managed at the **metastore level** (`metastore1`), not at individual workspace levels (`Workspace1`). Once registered in the metastore, users can create External Locations referencing this credential.
 
+## Question #19
+HOTSPOT
+You have an Azure Databricks workspace that is enabled for Unity Catalog.
+You need to ensure that data lineage is captured and can be reviewed for tables accessed by Databricks notebooks and jobs. The solution must minimize administrative effort.
+Which compute configuration should you use to capture the data lineage and what should you use to review the data lineage? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
 
+Here is the text extracted from the dropdown menus in the image:
 
+**Answer Area**
+
+**Capture:**
+
+* A serverless cluster
+* A single-user cluster
+* An interactive cluster
+* **A Unity Catalog-enabled cluster**
+
+**Review:**
+
+* Log Analytics
+* **Catalog Explorer**
+* Azure Data Explorer
+* Directed Acyclic Graph (DAG)
+
+**Explanation**
+
+1. **Capture $\rightarrow$ A Unity Catalog-enabled cluster**
+* **Requirements:** Unity Catalog automatically captures runtime data lineage across SQL, Python, Scala, and R workloads down to the table and column level.
+* **Reason:** For lineage to be auto-captured by Unity Catalog, execution workloads must run on compute clusters configured with Unity Catalog access modes (Shared or Single User access mode running Databricks Runtime 11.3 LTS or higher). Standard legacy non-UC clusters do not emit lineage telemetry to Unity Catalog.
+
+2. **Review $\rightarrow$ Catalog Explorer**
+* **Requirements:** Reviewing lineage graphs and table/column-level dependencies with minimal administrative effort.
+* **Reason:** **Catalog Explorer** provides an intuitive, built-in visual graph interface under the table's **Lineage** tab in Azure Databricks, allowing users to trace upstream sources and downstream dependencies interactively without writing custom logging queries.
 
 
 
