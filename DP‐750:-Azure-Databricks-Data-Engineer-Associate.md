@@ -547,6 +547,8 @@ NOTE: Each correct selection is worth one point.
 * **Requirement:** "Provide fast and consistent performance for business intelligence (BI) workloads."
 * **Reason:** Serverless SQL warehouses provide instant startup times, auto-scaling concurrency, and are specifically optimized for running BI and ad-hoc SQL analytical queries without the cold-start delays or management overhead of standard Spark clusters.
 
+# Topic 2: Secure and govern Unity Catalog objects
+
 ## Question #17 - Case Study: Contoso
 You need to organize Unity Catalog. The solution must meet the governance requirements.
 What should you do?
@@ -565,8 +567,34 @@ What should you do?
 * **Governance Requirements:** The scenario explicitly requires Contoso to *"Provide isolated development areas that follow standard naming conventions"* and solve the problem where *"Naming conventions are inconsistent across development teams, regions, and products."*
 * **Why Option D is Correct:** Assigning a dedicated schema per development team inside a shared development catalog (e.g., `dev_catalog.team_alpha`, `dev_catalog.team_beta`) provides clear, isolated sandboxes for each team while maintaining centralized governance and consistent naming standards across the workspace.
 
+## Question #18
+DRAG DROP
+You have an Azure Databricks workspace named Workspace1 that is attached to a Unity Catalog metastore named metastore1.
+You need to register an Azure Storage account named account1 that has a hierarchical namespace enabled as an external location. The external location must use a managed identity to authenticate to account1 and the solution must follow the principle of least privilege.
+Which three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.
 
+**Actions**
+* Assign the Storage Blob Data Owner role to the access connector.
+* Assign Workspace1 the Storage Blob Data Contributor role for account1.
+* Register the access connector as a storage credential in metastore1.
+* Create a Databricks access connector.
+* Assign the Storage Blob Data Contributor role to the access connector.
+* Register the access connector as a storage credential in Workspace1.
 
+**Correct Order in Answer Area**
+
+1. **Create a Databricks access connector.**
+2. **Assign the Storage Blob Data Contributor role to the access connector.**
+3. **Register the access connector as a storage credential in metastore1.**
+
+**Justification & Step Breakdown**
+
+1. **Create a Databricks access connector:**
+An Azure resource named *Access Connector for Azure Databricks* contains the system-assigned managed identity used by Unity Catalog to securely authenticate to ADLS Gen2 without managing keys or secrets.
+2. **Assign the Storage Blob Data Contributor role to the access connector:**
+To grant read/write access to `account1` while adhering to the **principle of least privilege**, the access connector is assigned **Storage Blob Data Contributor** (not *Owner*, which grants unnecessary administrative access).
+3. **Register the access connector as a storage credential in metastore1:**
+In Unity Catalog, storage credentials are owned and managed at the **metastore level** (`metastore1`), not at individual workspace levels (`Workspace1`). Once registered in the metastore, users can create External Locations referencing this credential.
 
 
 
