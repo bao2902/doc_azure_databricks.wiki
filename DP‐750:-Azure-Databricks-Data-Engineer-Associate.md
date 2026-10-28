@@ -91,12 +91,12 @@ With Deletion Vectors enabled:
 * This small file records the exact positional offsets of the deleted or updated rows in the original Parquet file.   
 * During Queries: When a query reads the table, Spark reads the original Parquet file and applies the Deletion Vector inline, skipping the deleted/invalid rows automatically. 
 
-## Databricks AI/BI Genie
+## Genie
 
-**Databricks AI/BI Genie** is an conversational data interface built directly into the Databricks platform. It enables business users, executives, and analysts to ask complex, ad-hoc data questions in plain natural language and receive accurate, read-only SQL-backed answers, tables, and visual charts in seconds.
-* Unlike traditional generic text-to-SQL bots, Genie is fully integrated into **Unity Catalog** and the Databricks **AI/BI layer**. This ensures every generated query adheres strictly to enterprise governance, semantic definitions, and user-level data permissions.
+Databricks AI/BI Genie (often referred to simply as Genie) is an AI-powered conversational interface designed to let business users and analysts query enterprise data using plain natural language.
+* Instead of writing complex SQL queries, building custom dashboards, or waiting on data engineering teams, users can ask natural language questions (e.g., "What were our top-selling products in North America last quarter?") and receive accurate, read-only SQL queries, tabular results, and automatically generated charts.
 
-#### Genie Space
+### Genie Space
 
 A **Genie Space** is a curated workspace dedicated to a specific domain or business team (e.g., *Sales Analytics*, *Supply Chain Operations*). Data engineers or domain experts curate this space by adding relevant data assets and business rules, ensuring users ask questions within a bounded, well-understood context.
 
@@ -453,7 +453,7 @@ Supports Python workloads
 For each of the following statements, select Yes if the statement is true. Otherwise, select No.
 NOTE: Each correct selection is worth one point.
 
-### Answer Area
+**Answer Area**
 
 | Statements | Yes | No |
 | :--- | :---: | :---: |
@@ -493,7 +493,7 @@ To which object should you add the instructions?
 * D. Catalog1
 * E. Notebook1
 
-### Key Technical Justification
+**Key Technical Justification**
 
 1. **Space-Scoped Knowledge Instructions:** Databricks AI/BI Genie uses curated instructions (a knowledge store) defined within a specific Genie space to guide natural language processing, map domain-specific jargon/synonyms (e.g., mapping *transaction*, *event*, *order*, and *invoice* to sales queries), and enforce business logic.
 2. **Isolation & Scoping Requirements:** Adding the instructions directly to **Space1** ensures that the customized synonyms and query behavior are isolated exclusively to that space without affecting or altering other Genie spaces, catalogs, or tables.
