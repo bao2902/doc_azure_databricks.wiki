@@ -1,4 +1,17 @@
 
+## File Structure
+
+bundle_1/
+├── resources/
+│   └── bundle_1_pipeline.yml     # Lakeflow SDP pipeline declaration (Serverless, Catalog/Schema settings)
+├── src/
+│   ├── Notebook_Lakeflow_SDP.ipynb # Core pipeline notebook (dlt decorators: Bronze -> Silver -> Gold)
+│   ├── Notebook_Query.ipynb
+├── .gitignore
+├── databricks.yml                # Main DAB bundle config (includes resources/*.yml & targets)
+└── README.md
+
+## Core pipeline notebook
 
 bundle_1/src/Notebook_Lakeflow_SDP.ipynb
 
@@ -70,6 +83,8 @@ def customer_sales_summary():
     )
 ```
 
+## Lakeflow SDP pipeline declaration
+
 bundle_1/resources/bundle_1_pipeline.yml
 
 ```yml
@@ -88,11 +103,17 @@ resources:
 
 <img alt="image" src="https://github.com/user-attachments/assets/31b283d3-5c17-4178-9284-9a233a71309c" />
 
+## Run Lakeflow Pipeline
+
 Jobs & Pipelines > [dev nguyenvietbao2902] Sales SDP Lakeflow Pipeline
 
 <img alt="image" src="https://github.com/user-attachments/assets/1d3c6127-13fa-4be3-8e6b-c117a679e158" />
 
 <img alt="image" src="https://github.com/user-attachments/assets/fd813d29-6cb6-4288-8ff5-3fefc6e49e77" />
+
+## Check Output Tables and View
+
+bundle_1/src/Notebook_Query.ipynb
 
 ```sql
 %sql
