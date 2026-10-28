@@ -526,7 +526,7 @@ NOTE: Each correct selection is worth one point.
 **Production ingestion:**
 
 * All-purpose compute
-* Job compute
+* **Job compute**
 * Serverless SQL warehouse
 * Shared compute
 
@@ -534,9 +534,18 @@ NOTE: Each correct selection is worth one point.
 
 * All-purpose compute
 * Job compute
-* Serverless SQL warehouse
+* **Serverless SQL warehouse**
 * Shared compute
 
+**Justification**
+
+1. **Production Ingestion $\rightarrow$ Job compute:**
+* **Requirement:** "Production ingestion workloads must run as scheduled, non-interactive pipelines rather than on shared interactive development clusters" and "isolate production workloads and support autoscaling."
+* **Reason:** Job compute automatically provisions isolated, non-interactive clusters specifically for running automated jobs/pipelines. It terminates as soon as the task finishes, supports autoscaling during telemetry spikes, and costs ~50% less in DBUs compared to All-purpose interactive compute.
+
+2. **BI Workloads $\rightarrow$ Serverless SQL warehouse:**
+* **Requirement:** "Provide fast and consistent performance for business intelligence (BI) workloads."
+* **Reason:** Serverless SQL warehouses provide instant startup times, auto-scaling concurrency, and are specifically optimized for running BI and ad-hoc SQL analytical queries without the cold-start delays or management overhead of standard Spark clusters.
 
 
 
