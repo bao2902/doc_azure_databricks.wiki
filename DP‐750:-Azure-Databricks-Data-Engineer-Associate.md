@@ -103,7 +103,7 @@ A **Genie Space** is a curated workspace dedicated to a specific domain or busin
 
 # Topic 1: Set up and configure an Azure Databricks environment
 
-## Question #1
+## Case Study: Contoso
 
 This is a case study. Case studies are not timed separately from other exam sections. You can use as much exam time as you would like to complete each case study. However, there might be additional case studies or other exam sections. Manage your time to ensure that you can complete all the exam sections in the time provided. Pay attention to the Exam Progress at the top of the screen so you have sufficient time to complete any exam sections that follow this case study.
 
@@ -216,6 +216,8 @@ Contoso identifies the following governance requirements:
 Contoso identifies the following business requirements:
 * Improve ingestion reliability and reduce operational effort.
 * Standardize data definitions across development teams.
+
+## Question #1 - Case Study: Contoso
 
 You need to configure compute for the ingestion of telemetry data. The solution must meet the data ingestion and processing requirements.
 What should you do?
@@ -511,6 +513,30 @@ What occurs when you run the command?
 * **B. A new Declarative Automation Bundles project structure is created.**
 * C. Bundle-defined resources are deployed to the Databricks workspace.
 * D. Jobs or pipelines defined in the bundle are run.
+
+## Question #16 - Case Study: Contoso
+You need to recommend a compute type for the production ingestion workloads and BI workloads. The solution must meet the environment and compute requirements.
+
+What should you recommend for each type of workload? To answer, select the appropriate options in the answer area.
+
+NOTE: Each correct selection is worth one point.
+
+**Answer Area**
+
+**Production ingestion:**
+
+* All-purpose compute
+* Job compute
+* Serverless SQL warehouse
+* Shared compute
+
+**BI:**
+
+* All-purpose compute
+* Job compute
+* Serverless SQL warehouse
+* Shared compute
+
 
 
 
