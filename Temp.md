@@ -1,5 +1,91 @@
 
 
+bundle_1/src/Notebook_Lakeflow_SDP.ipynb
+
+```py
+import dlt
+from pyspark.sql import functions as F
+from pyspark.sql.types import StructType, StructField, StringType, DoubleType
+
+# Explicit schema matching sales_data.json
+sales_schema = StructType([
+    StructField("order_id", StringType(), True),
+    StructField("customer_id", StringType(), True),
+    StructField("amount", DoubleType(), True),
+    StructField("status", StringType(), True),
+    StructField("transaction_timestamp", StringType(), True)
+])
+
+# -------------------------------------------------------------------
+# BRONZE LAYER: Capture file metadata directly from cloud files
+# -------------------------------------------------------------------
+@dlt.table(
+    name="sales_bronze",
+    comment="Raw streaming table ingested from JSON via Auto Loader with file metadata"
+)
+def sales_bronze():
+    return (
+        spark.readStream
+        .format("cloudFiles")
+        .option("cloudFiles.format", "json")
+        .schema(sales_schema)
+        .load("/Volumes/main/default/landing_volume/raw_sales/")
+        .withColumn("source_file", F.expr("_metadata.file_name"))  # <--- Capture metadata HERE
+    )
+
+# -------------------------------------------------------------------
+# SILVER LAYER: Read standard source_file column from sales_bronze
+# -------------------------------------------------------------------
+@dlt.table(
+    name="sales_silver",
+    comment="Cleaned sales records with type casting and quality checks"
+)
+@dlt.expect_or_drop("valid_order_id", "order_id IS NOT NULL")
+@dlt.expect_or_drop("valid_amount", "amount > 0")
+def sales_silver():
+    return (
+        dlt.read_stream("sales_bronze")
+        .withColumn("transaction_timestamp", F.col("transaction_timestamp").cast("timestamp"))
+        .withColumn("ingestion_timestamp", F.current_timestamp())
+        # source_file is now passed along seamlessly from sales_bronze!
+    )
+
+# -------------------------------------------------------------------
+# GOLD LAYER: Materialized view for aggregated metrics
+# -------------------------------------------------------------------
+@dlt.table(
+    name="customer_sales_summary",
+    comment="Aggregated sales metrics per customer"
+)
+def customer_sales_summary():
+    return (
+        dlt.read("sales_silver")
+        .filter(F.col("status") == "COMPLETED")
+        .groupBy("customer_id")
+        .agg(
+            F.count("order_id").alias("total_completed_orders"),
+            F.sum("amount").alias("total_spent"),
+            F.avg("amount").alias("avg_order_value")
+        )
+    )
+```
+
+bundle_1/resources/bundle_1_pipeline.yml
+
+```yml
+resources:
+  pipelines:
+    sales_sdp_pipeline:
+      name: "Sales SDP Lakeflow Pipeline"
+      target: "default"
+      catalog: "main"
+      continuous: false
+      serverless: true    # <--- Enable Serverless
+      libraries:
+        - notebook:
+            path: ../src/Notebook_Lakeflow_SDP.ipynb
+```
+
 <img alt="image" src="https://github.com/user-attachments/assets/31b283d3-5c17-4178-9284-9a233a71309c" />
 
 Jobs & Pipelines > [dev nguyenvietbao2902] Sales SDP Lakeflow Pipeline
