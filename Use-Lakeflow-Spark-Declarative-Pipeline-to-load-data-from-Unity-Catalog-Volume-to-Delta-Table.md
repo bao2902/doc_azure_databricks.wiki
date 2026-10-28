@@ -146,7 +146,7 @@ Jobs & Pipelines > [dev nguyenvietbao2902] Sales SDP Lakeflow Pipeline
 
 <img alt="image" src="https://github.com/user-attachments/assets/fd813d29-6cb6-4288-8ff5-3fefc6e49e77" />
 
-## Check Output Tables and View
+## Check Output Delta Tables
 
 <img alt="image" src="https://github.com/user-attachments/assets/31b283d3-5c17-4178-9284-9a233a71309c" />
 
