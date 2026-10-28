@@ -3,6 +3,37 @@
 
 ## Lakeflow Spark Declarative Pipeline
 
+**Lakeflow Spark Declarative Pipelines (SDP)**—built on the open-source **Apache Spark Declarative Pipelines** engine (and evolving from Delta Live Tables / DLT)—is the modern framework in Databricks for constructing reliable, maintainable ETL/ELT data pipelines.
+
+Instead of writing procedural code to manage streaming mechanics, state checkpoints, data dependencies, and failure handling, you define *what* tables to build and *how* they transform data using simple SQL or Python decorators. Databricks handles the underlying execution graph, orchestration, and infrastructure scaling.
+
+**Key Core Concepts**
+
+### 1. Declarative Programming Model
+
+In standard PySpark Structured Streaming, you write procedural code managing `spark.readStream`, `.writeStream`, `.option("checkpointLocation", ...)`, and `.trigger()`.
+
+In Lakeflow SDP, you declare dataset definitions using Python decorators (`@dlt.table` / `@dp.table`) or SQL statements (`CREATE OR REFRESH STREAMING TABLE`). Databricks automatically manages target writing, state maintenance, schema evolution, and checkpointing under the hood.
+
+### 2. Primary Dataset Types
+
+Lakeflow SDP introduces two fundamental table constructs:
+
+* **Streaming Tables (`@dlt.table` / `STREAMING TABLE`):** Designed for incremental, append-only processing (e.g., Bronze ingestion using Auto Loader or Silver filtering). They process newly arrived data without reprocessing historical records.
+* **Materialized Views (`@dlt.table` / `MATERIALIZED VIEW`):** Designed for aggregations, joins, and complex state logic (e.g., Gold summary tables). Databricks computes and updates the output incrementally where possible or refreshes state efficiently to guarantee data consistency.
+
+### 3. Automatic DAG & Dependency Resolution
+
+Lakeflow SDP automatically parses references between declared datasets (e.g., `dlt.read_stream("sales_bronze")` or `FROM STREAM sales_bronze`). It builds a Directed Acyclic Graph (DAG) across your Medallion architecture (Bronze $\rightarrow$ Silver $\rightarrow$ Gold) regardless of the physical file order in your project repository.
+
+### 4. Integrated Data Quality Expectations
+
+Data quality constraints are declared directly within table definitions using expectations:
+
+* `@dlt.expect("valid_id", "id IS NOT NULL")`: Logs bad records without interrupting processing.
+* `@dlt.expect_or_drop("valid_amount", "amount > 0")`: Automatically drops invalid records before writing to target.
+* `@dlt.expect_or_fail("valid_status", "status IN ('A', 'B')")`: Fails the pipeline execution immediately if invalid records appear.
+
 # Use Lakeflow Spark Declarative Pipeline to load data from Unity Catalog Volume to Delta Table
 
 ## File Structure
