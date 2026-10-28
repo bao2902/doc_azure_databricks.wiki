@@ -84,6 +84,16 @@ With Deletion Vectors enabled:
 * This small file records the exact positional offsets of the deleted or updated rows in the original Parquet file.   
 * During Queries: When a query reads the table, Spark reads the original Parquet file and applies the Deletion Vector inline, skipping the deleted/invalid rows automatically. 
 
+## Databricks AI/BI Genie
+
+**Databricks AI/BI Genie** is an conversational data interface built directly into the Databricks platform. It enables business users, executives, and analysts to ask complex, ad-hoc data questions in plain natural language and receive accurate, read-only SQL-backed answers, tables, and visual charts in seconds.
+* Unlike traditional generic text-to-SQL bots, Genie is fully integrated into **Unity Catalog** and the Databricks **AI/BI layer**. This ensures every generated query adheres strictly to enterprise governance, semantic definitions, and user-level data permissions.
+
+#### Genie Space
+
+A **Genie Space** is a curated workspace dedicated to a specific domain or business team (e.g., *Sales Analytics*, *Supply Chain Operations*). Data engineers or domain experts curate this space by adding relevant data assets and business rules, ensuring users ask questions within a bounded, well-understood context.
+
+
 # Topic 1: Set up and configure an Azure Databricks environment
 
 ## Question #1
@@ -454,6 +464,44 @@ Cluster1 can distribute machine learning workloads across multiple nodes: No
 
 Cluster1 can run Python workloads that rely on preinstalled machine learning libraries: Yes
 * Reason: The cluster uses Databricks Runtime for Machine Learning (Databricks Runtime ML), which comes pre-packaged with popular open-source ML libraries (such as scikit-learn, PyTorch, TensorFlow, pandas, and numpy) and supports Python workloads natively.
+
+## Question #14
+You have an Azure Databricks workspace that contains the objects shown in the following table.
+
+| Name | Type |
+| :--- | :--- |
+| Catalog1 | Catalog |
+| Schema1 | Schema |
+| Sales1 | Table |
+| Notebook1 | Notebook |
+| Space1 | AI/BI Genie space |
+
+Users often use the following words to refer to a sale: transaction, event, order, and invoice.
+You need to create a knowledge store. The solution must ensure that when the users use any of the words in Space1, Genie queries the Sales1 table. Any other Genie spaces must remain unaffected.
+To which object should you add the instructions?
+
+* A. Sales1
+* B. Schema1
+* **C. Space1**
+* D. Catalog1
+* E. Notebook1
+
+### Key Technical Justification
+
+1. **Space-Scoped Knowledge Instructions:** Databricks AI/BI Genie uses curated instructions (a knowledge store) defined within a specific Genie space to guide natural language processing, map domain-specific jargon/synonyms (e.g., mapping *transaction*, *event*, *order*, and *invoice* to sales queries), and enforce business logic.
+2. **Isolation & Scoping Requirements:** Adding the instructions directly to **Space1** ensures that the customized synonyms and query behavior are isolated exclusively to that space without affecting or altering other Genie spaces, catalogs, or tables.
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
