@@ -1,32 +1,8 @@
 # Concepts
 
-## Photon
+## Compute Cluster
 
-Databricks Photon is a high-performance, native query engine designed to significantly accelerate Apache Spark SQL and DataFrame workloads. Re-engineered from the ground up in C++ (replacing the standard Java Virtual Machine / JVM execution layer), Photon delivers faster query execution while remaining completely compatible with standard Spark APIs.
-
-```text
-              +-----------------------------------+
-              | Apache Spark / Databricks Runtime |
-              |      (Query Planning & DAG)       |
-              +-----------------------------------+
-                                |
-               Does the operation support Photon?
-                                |
-                   +------------+------------+
-                   |                         |
-              [ YES ]                     [ NO ]
-                   |                         |
-       +-----------------------+   +-------------------+
-       |     Photon Engine     |   |   JVM / Spark     |
-       |  (Native C++ / SIMD)  |   | (Fallback Execution)|
-       +-----------------------+   +-------------------+
-```
-## Lakeflow Spark Declarative Pipelines (SDP)
-
-Lakeflow Spark Declarative Pipelines (SDP)—formerly known as Delta Live Tables (DLT)—is Databricks' unified, declarative framework for building, testing, and deploying scalable data processing pipelines.
-* Instead of manually orchestrating task dependencies, writing procedural glue code, or managing complex state handling, SDP allows data engineers to declare the desired target tables and transformation logic using PySpark or SQL. The underlying engine then automatically manages execution, orchestration, error handling, and infrastructure.
-
-## Compute Cluster Types
+### Compute Cluster Types
 
 **1. Classification by Cluster Purpose & Lifecycle**
 
@@ -54,6 +30,32 @@ Multi-Node (Standard / Distributed) Clusters
 * Autoscaling: Automatically adds or removes worker nodes based on real-time execution metrics and load spikes.
 * Auto Termination: Automatically shuts down interactive (All-Purpose) clusters after a defined duration of inactivity (e.g., 60 or 120 minutes) to avoid runaway cloud bills.
 * Spot Instances (Preemptible VMs): Utilizes discounted, unallocated cloud VM capacity for worker nodes to reduce compute infrastructure costs by up to 80% (recommended primarily for non-critical or fault-tolerant batch workloads).
+
+### Photon
+
+Databricks Photon is a high-performance, native query engine designed to significantly accelerate Apache Spark SQL and DataFrame workloads. Re-engineered from the ground up in C++ (replacing the standard Java Virtual Machine / JVM execution layer), Photon delivers faster query execution while remaining completely compatible with standard Spark APIs.
+
+```text
+              +-----------------------------------+
+              | Apache Spark / Databricks Runtime |
+              |      (Query Planning & DAG)       |
+              +-----------------------------------+
+                                |
+               Does the operation support Photon?
+                                |
+                   +------------+------------+
+                   |                         |
+              [ YES ]                     [ NO ]
+                   |                         |
+       +-----------------------+   +-------------------+
+       |     Photon Engine     |   |   JVM / Spark     |
+       |  (Native C++ / SIMD)  |   | (Fallback Execution)|
+       +-----------------------+   +-------------------+
+```
+## Lakeflow Spark Declarative Pipelines (SDP)
+
+Lakeflow Spark Declarative Pipelines (SDP)—formerly known as Delta Live Tables (DLT)—is Databricks' unified, declarative framework for building, testing, and deploying scalable data processing pipelines.
+* Instead of manually orchestrating task dependencies, writing procedural glue code, or managing complex state handling, SDP allows data engineers to declare the desired target tables and transformation logic using PySpark or SQL. The underlying engine then automatically manages execution, orchestration, error handling, and infrastructure.
 
 ## Liquid Clustering
 
