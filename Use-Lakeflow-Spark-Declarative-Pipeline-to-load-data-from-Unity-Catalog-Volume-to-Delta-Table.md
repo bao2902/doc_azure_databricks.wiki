@@ -1,4 +1,10 @@
 
+# Concepts
+
+## Lakeflow Spark Declarative Pipeline
+
+# Use Lakeflow Spark Declarative Pipeline to load data from Unity Catalog Volume to Delta Table
+
 ## File Structure
 
 bundle_1/
@@ -11,7 +17,7 @@ bundle_1/
 ├── databricks.yml                # Main DAB bundle config (includes resources/*.yml & targets)
 └── README.md
 
-## Core pipeline notebook
+## Core Pipeline Notebook
 
 bundle_1/src/Notebook_Lakeflow_SDP.ipynb
 
@@ -101,9 +107,7 @@ resources:
             path: ../src/Notebook_Lakeflow_SDP.ipynb
 ```
 
-<img alt="image" src="https://github.com/user-attachments/assets/31b283d3-5c17-4178-9284-9a233a71309c" />
-
-## Run Lakeflow Pipeline
+## Deploy Bundle and Run Lakeflow Pipeline
 
 Jobs & Pipelines > [dev nguyenvietbao2902] Sales SDP Lakeflow Pipeline
 
@@ -112,6 +116,8 @@ Jobs & Pipelines > [dev nguyenvietbao2902] Sales SDP Lakeflow Pipeline
 <img alt="image" src="https://github.com/user-attachments/assets/fd813d29-6cb6-4288-8ff5-3fefc6e49e77" />
 
 ## Check Output Tables and View
+
+<img alt="image" src="https://github.com/user-attachments/assets/31b283d3-5c17-4178-9284-9a233a71309c" />
 
 bundle_1/src/Notebook_Query.ipynb
 
