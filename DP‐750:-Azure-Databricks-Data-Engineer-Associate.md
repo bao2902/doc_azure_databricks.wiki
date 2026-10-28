@@ -547,7 +547,23 @@ NOTE: Each correct selection is worth one point.
 * **Requirement:** "Provide fast and consistent performance for business intelligence (BI) workloads."
 * **Reason:** Serverless SQL warehouses provide instant startup times, auto-scaling concurrency, and are specifically optimized for running BI and ad-hoc SQL analytical queries without the cold-start delays or management overhead of standard Spark clusters.
 
+## Question #17 - Case Study: Contoso
+You need to organize Unity Catalog. The solution must meet the governance requirements.
+What should you do?
 
+* A. Use a single shared schema for all the development teams and rely on table-level permissions for isolation.
+* B. Enable the development teams to create objects directly in the default catalog and schema.
+* C. Create a separate catalog for each development team and enable each team to choose its own schema names.
+* **D. Create a shared development catalog, enforce a standardized naming convention, and assign each development team its own schema.**
+
+**D. Create a shared development catalog, enforce a standardized naming convention, and assign each development team its own schema.**
+
+---
+
+**Justification:**
+
+* **Governance Requirements:** The scenario explicitly requires Contoso to *"Provide isolated development areas that follow standard naming conventions"* and solve the problem where *"Naming conventions are inconsistent across development teams, regions, and products."*
+* **Why Option D is Correct:** Assigning a dedicated schema per development team inside a shared development catalog (e.g., `dev_catalog.team_alpha`, `dev_catalog.team_beta`) provides clear, isolated sandboxes for each team while maintaining centralized governance and consistent naming standards across the workspace.
 
 
 
