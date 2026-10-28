@@ -57,7 +57,12 @@ Databricks Photon is a high-performance, native query engine designed to signifi
 Lakeflow Spark Declarative Pipelines (SDP)—formerly known as Delta Live Tables (DLT)—is Databricks' unified, declarative framework for building, testing, and deploying scalable data processing pipelines.
 * Instead of manually orchestrating task dependencies, writing procedural glue code, or managing complex state handling, SDP allows data engineers to declare the desired target tables and transformation logic using PySpark or SQL. The underlying engine then automatically manages execution, orchestration, error handling, and infrastructure.
 
-## Liquid Clustering
+## Delta Lake
+
+Delta Lake is an open-source storage layer that brings ACID transactions, data reliability, and high performance to cloud object stores (like Azure Data Lake Storage, AWS S3, and Google Cloud Storage).
+* It sits between cloud storage and compute engines (such as Apache Spark, Databricks, and Presto), effectively transforming raw data files into structured, transactional tables to enable the Lakehouse Architecture.
+
+### Liquid Clustering
 
 Delta Lake Liquid Clustering is Databricks' next-generation data layout strategy that simplifies data management and significantly optimizes query performance. It replaces traditional Hive-style table partitioning and Z-Ordering with a dynamic, flexible clustering mechanism.
 
@@ -67,7 +72,7 @@ Delta Lake Liquid Clustering is Databricks' next-generation data layout strategy
 * Incremental Optimization: Running the OPTIMIZE command on a liquid-clustered table only re-clusters newly appended or un-clustered data incrementally, eliminating the need to re-sort entire historical partitions or rewrite full tables (a major drawback of Z-Ordering).
 * Key Redefinition Without Data Rewrites: You can change or alter the clustering keys on an existing table (ALTER TABLE ... CLUSTER BY (...)) without having to rewrite past historical data. Only future data and subsequent OPTIMIZE runs will adopt the new clustering layout.
 
-## Deletion Vectors
+### Deletion Vectors
 
 Deletion Vectors are an advanced Delta Lake storage feature designed to significantly speed up row-level modifications—specifically UPDATE, DELETE, and MERGE statements—by eliminating the heavy read/write overhead traditionally associated with Delta Lake tables.
 
