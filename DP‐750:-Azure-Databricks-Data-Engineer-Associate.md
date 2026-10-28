@@ -498,6 +498,19 @@ To which object should you add the instructions?
 1. **Space-Scoped Knowledge Instructions:** Databricks AI/BI Genie uses curated instructions (a knowledge store) defined within a specific Genie space to guide natural language processing, map domain-specific jargon/synonyms (e.g., mapping *transaction*, *event*, *order*, and *invoice* to sales queries), and enforce business logic.
 2. **Isolation & Scoping Requirements:** Adding the instructions directly to **Space1** ensures that the customized synonyms and query behavior are isolated exclusively to that space without affecting or altering other Genie spaces, catalogs, or tables.
 
+## Question #15
+You manage Declarative Automation Bundles by using the Databricks CLI.
+
+You run the following command in a terminal window.
+
+databricks bundle init
+
+What occurs when you run the command?
+
+* A. The bundle configuration is validated.
+* **B. A new Declarative Automation Bundles project structure is created.**
+* C. Bundle-defined resources are deployed to the Databricks workspace.
+* D. Jobs or pipelines defined in the bundle are run.
 
 
 
