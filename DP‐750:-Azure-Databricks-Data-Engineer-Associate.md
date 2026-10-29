@@ -757,6 +757,57 @@ NOTE: Each correct selection is worth one point.
 * **Role:** Controls how long transaction log history (`_delta_log`) is kept for time travel and auditing.
 * **Configuration:** Setting `delta.logRetentionDuration = 'interval 30 days'` guarantees that audit queries can inspect the transaction history up to 30 days ago, while allowing older log commits to be automatically cleaned up.
 
+## Question #24
+You have an Azure Databricks workspace that is enabled for Unity Catalog and contains two catalogs named Catalog1 and Catalog2.
+An external application uses a service principal named SP1 to connect to a SQL warehouse.
+You need to ensure that SP1 can query the data in Catalog1 and Catalog2. The solution must follow the principle of least privilege.
+Which permissions should you grant to SP1 for the catalogs?
+
+* A. USE SCHEMA and SELECT
+* B. USE CATALOG and SELECT
+* **C. USE CATALOG, USE SCHEMA, and SELECT**
+* D. USE CATALOG and USE SCHEMA
+
+**Justification**
+
+In Unity Catalog's hierarchical privilege model, accessing a table or view requires permissions at every level of the object hierarchy (`Catalog` $\rightarrow$ `Schema` $\rightarrow$ `Table/View`):
+
+1. **`USE CATALOG` on Catalog1 and Catalog2:** Grants the service principal (`SP1`) permission to traverse and access the catalog namespace containers.
+2. **`USE SCHEMA` on the schemas within those catalogs:** Grants `SP1` permission to traverse and access the schema namespace containers inside the catalogs.
+3. **`SELECT` on the target tables or views (or at the schema/catalog level):** Grants `SP1` read-level access to query the underlying data rows and columns.
+
+Without all three privileges (`USE CATALOG`, `USE SCHEMA`, and `SELECT`), queries executed by `SP1` via the SQL Warehouse will fail due to missing scope or object privileges.
+
+## Question #25
+You have an Azure Databricks workspace that is enabled for Unity Catalog and contains a catalog named Catalog1. Catalog1 contains a table named Transactions. Transactions contains the following columns:
+transaction_id
+customer_name
+email_address
+credit_card_number
+transaction_amount
+You need to ensure that business analysts can query all the rows in the Transactions table. The solution must meet the following requirements:
+Prevent the analysts from seeing the full values in the email_address and credit_card_number columns.
+Ensure that the analysts can see only the values after the @ character in each email address.
+Ensure that the analysts can see only the last four digits of each credit card number.
+Enable the analysts to query the table without errors.
+Follow the principle of least privilege.
+What should you do?
+
+* A. Grant the analysts the SELECT permission for the Transactions table and apply column-level encryption.
+* B. Grant the analysts the SELECT permission for columns that do NOT contain sensitive data.
+* C. Grant the analysts the SELECT permission for the Transactions table and implement row-level filters.
+* **D. Grant the analysts the SELECT permission for the Transactions table and apply column masks to email_address and credit_card_number.**
+
+
+
+
+
+
+
+
+
+
+
 
 
 
