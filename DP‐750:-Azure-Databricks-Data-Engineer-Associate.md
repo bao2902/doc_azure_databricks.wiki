@@ -798,10 +798,83 @@ What should you do?
 * C. Grant the analysts the SELECT permission for the Transactions table and implement row-level filters.
 * **D. Grant the analysts the SELECT permission for the Transactions table and apply column masks to email_address and credit_card_number.**
 
+## Question #26
+HOTSPOT
+You have an Azure Databricks workspace that is enabled for Unity Catalog and contains a catalog named catalog1.
+You have a group named group1.
+You plan to create a schema named schema1 in catalog1.
+You need to ensure that group1 meets the following requirements:
+Can create tables in schema1
+Can modify and query tables
+Cannot grant permissions for the schema and its objects
+How should you complete the SQL statements? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
 
+**Answer Area**
 
+```sql
+CREATE SCHEMA catalog1.schema1;
 
+GRANT [ Dropdown 1 ] ON SCHEMA catalog1.schema1 [ Dropdown 2 ]
 
+```
+
+**Dropdown 1 (Privileges):**
+
+* USAGE
+* **USAGE, CREATE TABLE**
+* USAGE, MODIFY
+
+**Dropdown 2 (Recipient):**
+
+* TO CATALOG catalog1
+* **TO ROLE group1**
+* TO SCHEMA schema1
+
+**Explanation**
+
+1. **Dropdown 1 $\rightarrow$ USAGE, CREATE TABLE**
+* **Requirements:** `group1` must be able to create tables (`CREATE TABLE`) in `schema1` and access/traverse the schema (`USAGE`).
+* **Reason:** In Unity Catalog, granting `USAGE` and `CREATE TABLE` at the schema level provides full operational permissions to create tables and manage tables created within that schema. In Unity Catalog's default permission model, the creator of a table automatically becomes its **owner**, giving them full permissions to query (`SELECT`), modify (`MODIFY`), and manage data inside that table without requiring explicit `GRANT OPTION` or ownership of the parent schema itself.
+
+2. **Dropdown 2 $\rightarrow$ TO ROLE group1**
+* **Requirements:** Target the principal `group1`.
+* **Reason:** In Databricks SQL ANSI syntax for Unity Catalog, privileges are granted to users, groups, or roles using `TO <principal>` syntax (e.g., `TO ROLE group1` or `TO `group1``). `TO CATALOG` and `TO SCHEMA` are invalid target options for a `GRANT` statement recipient.
+
+## Question #27
+HOTSPOT
+You have an Azure Databricks workspace that is enabled for Unity Catalog.
+You need to create an external volume named Volume1 in an existing schema. Volume1 must expose files from an Azure Storage container. The solution must meet the following requirements:
+Ensure that authentication does NOT require storing credentials in Databricks.
+Ensure that users can access the files, but NOT modify the files.
+Follow the principle of least privilege.
+Which type of authentication should you configure, and which permission should you grant to the users? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+
+**Answer Area**
+
+**Authentication type:**
+* A service principal
+* **A Databricks access connector**
+* A shared access signature (SAS)
+
+**Permission:**
+* BROWSE
+* **READ VOLUME**
+* WRITE VOLUME
+
+**Explanation**
+
+1. **Authentication type $\rightarrow$ A Databricks access connector**
+* **Requirements:** Expose files from ADLS Gen2 in an external volume without storing long-lived credentials (like SAS keys or storage account keys) in Databricks.
+* **Reason:** An **Azure Databricks Access Connector** contains a system-assigned or user-assigned Managed Identity in Azure Active Directory (Entra ID). Unity Catalog uses this Access Connector to authenticate securely to ADLS Gen2 via Azure Role-Based Access Control (RBAC), eliminating the need to store static secrets or SAS tokens in Databricks.
+
+2. **Permission $\rightarrow$ READ VOLUME**
+* **Requirements:** Allow users to read/access files inside `Volume1` while adhering to least privilege by prohibiting modifications.
+* **Reason:** In Unity Catalog, volume permissions are granularly separated:
+* **`READ VOLUME`** grants read-only access to list and download/read files stored in the volume without modification capabilities.
+* **`WRITE VOLUME`** permits adding, editing, or deleting files.
+* **`BROWSE`** is a privilege used at the catalog or external location level for discovery rather than reading volume file contents directly.
 
 
 
