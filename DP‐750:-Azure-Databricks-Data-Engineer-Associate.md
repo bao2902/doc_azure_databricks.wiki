@@ -697,5 +697,43 @@ Here is the text extracted from the dropdown menus in the image:
 * **Requirements:** Dynamically control access based on attributes rather than explicit per-table grants.
 * **Reason:** Attribute-Based Access Control (ABAC) in Unity Catalog uses **access policies** that evaluate the tags applied to objects alongside user session context attributes (such as user group membership). Instead of issuing explicit individual `GRANT SELECT` statements on every table, an access policy dynamically grants or restricts permissions across all assets matching specific governed tags. Dynamic views are used for explicit row/column masking rules rather than ABAC policy management.
 
+## Question #22
+HOTSPOT
+You have an Azure Databricks workspace that is enabled for Unity Catalog.
+You need to implement a data lifecycle and expiration solution that meets the following requirements:
+Transaction logs and deleted data files that are older than 90 days must be removed from Delta tables to reclaim storage.
+All the tables must remain available for querying during the cleanup process.
+Administrative effort must be minimized.
+What should you do for each requirement? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+
+**Answer Area**
+
+**Data lifecycle control:**
+* Set timeUntilArchived to 90.
+* Set logRetentionDuration to 90.
+* **Set deletedFileRetentionDuration to 90.**
+* Tag tables that contain retention metadata.
+
+**Expiration cleanup:**
+* **Run the VACUUM command.**
+* Run the OPTIMIZE command.
+* Drop and recreate the tables.
+* Use scheduled DELETE operations in jobs.
+
+**Explanation**
+
+1. **Data lifecycle control $\rightarrow$ Set deletedFileRetentionDuration to 90.**
+* **Requirements:** Define table retention rules so that data files removed or replaced via updates/deletes older than 90 days are flagged for physical deletion.
+* **Reason:** In Delta Lake, table properties control retention thresholds. `delta.deletedFileRetentionDuration = "interval 90 days"` specifies how old a unreferenced/deleted file must be before `VACUUM` permanently deletes it from underlying storage. `logRetentionDuration` governs how far back transaction log commit entries are kept for time travel, but setting `deletedFileRetentionDuration` directly governs storage cleanup thresholds for data files.
+
+2. **Expiration cleanup $\rightarrow$ Run the VACUUM command.**
+* **Requirements:** Physically delete files older than the retention threshold to reclaim storage without disrupting queries.
+* **Reason:** Executing `VACUUM table_name` permanently deletes unreferenced data files older than the retention period (`deletedFileRetentionDuration`). Because Delta Lake uses optimistic concurrency control and ACID snapshot isolation, tables remain completely available for ongoing reads/queries while `VACUUM` runs in the background.
+* `OPTIMIZE` compacts small files but does not delete old versions, dropping/recreating tables interrupts live queries, and `DELETE` operations only add tombstone records to transaction logs rather than freeing physical storage space.
+
+
+
+
 
 
