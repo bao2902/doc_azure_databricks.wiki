@@ -631,6 +631,40 @@ Here is the text extracted from the dropdown menus in the image:
 * **Requirements:** Reviewing lineage graphs and table/column-level dependencies with minimal administrative effort.
 * **Reason:** **Catalog Explorer** provides an intuitive, built-in visual graph interface under the table's **Lineage** tab in Azure Databricks, allowing users to trace upstream sources and downstream dependencies interactively without writing custom logging queries.
 
+## Question #20
+HOTSPOT
+You have an Azure Databricks workspace.
+You have an Azure key vault named kv-secure that stores a secret named storageKey. The value of storageKey is managed and updated by the cloud security team at your company.
+You need to enable a Databricks notebook named Notebook1 to retrieve the value of storageKey securely at runtime. The solution must follow the principle of least privilege and always retrieve the latest value.
+What should you do? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
+
+Here is the text extracted from the dropdown menus in the image:
+
+**Answer Area**
+
+**Expose storageKey to Databricks by using:**
+
+* A Databricks access connector
+* A Databricks-backed secret scope
+* **A Key Vault-backed secret scope**
+
+**Retrieve storageKey from within Notebook1 by using:**
+
+* **dbutils.secrets.get**
+* dbutils.secrets.list
+* spark.conf.get
+
+**Explanation**
+
+1. **Expose storageKey to Databricks by using $\rightarrow$ A Key Vault-backed secret scope**
+* **Requirements:** The secret is stored in Azure Key Vault (`kv-secure`) and updated dynamically by the cloud security team. The solution must always retrieve the latest value.
+* **Reason:** Creating an **Azure Key Vault-backed secret scope** links Databricks directly to `kv-secure`. Databricks fetches secret values read-only at runtime on demand. When the security team rotates or updates `storageKey` in Key Vault, Databricks automatically reads the updated value without requiring manual secret syncs. In contrast, a Databricks-backed secret scope stores static values directly inside the Databricks control plane database.
+
+2. **Retrieve storageKey from within Notebook1 by using $\rightarrow$ dbutils.secrets.get**
+* **Requirements:** Safely fetch the secret value inside `Notebook1`.
+* **Reason:** `dbutils.secrets.get(scope="<scope-name>", key="storageKey")` safely fetches the secret value at runtime while automatically redacting it (`[REDACTED]`) from notebook outputs, logs, and Spark UI traces.
+* `dbutils.secrets.list` only lists metadata (keys/scopes), and `spark.conf.get` is used for retrieving Spark session parameters, not secrets from a secret scope.
 
 
 
