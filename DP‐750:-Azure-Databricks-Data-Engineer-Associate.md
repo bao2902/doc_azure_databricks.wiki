@@ -67,9 +67,16 @@ Lakeflow Spark Declarative Pipelines (SDP)—formerly known as Delta Live Tables
 
 Lakeflow Connect is Databricks' fully managed, serverless data ingestion solution built into the Databricks Data + AI Platform. It provides built-in connectors designed to extract and replicate data from external sources—such as databases, enterprise SaaS applications, cloud object storage, and event streams—directly into Delta Lake tables within Unity Catalog.
 
-## Lakehouse Federation
+## Unity Catalog
+
+### Lakehouse Federation
 
 Lakehouse Federation is Azure Databricks' query federation framework within Unity Catalog. It allows you to run unified, read-only queries against external database engines—without copying or ingesting the data into Databricks storage.
+
+### Foreign Catalog
+
+Foreign Catalog is a top-level securable object in Unity Catalog that mirrors an external database or metastore (such as Microsoft SQL Server, PostgreSQL, Snowflake, BigQuery, or an AWS Glue Data Catalog) using Lakehouse Federation.
+* It allows you to query external data live from your Databricks workspace without making copies, moving data, or running ETL pipelines.
 
 ## Delta Lake
 
@@ -913,6 +920,47 @@ Does this meet the goal?
 **Correct Approach**
 
 To expose external databases like SQL Server as Unity Catalog objects and query them in-place without copying data, you must use **Lakehouse Federation**. By creating a **Foreign Connection** and a **Foreign Catalog** in Unity Catalog, Databricks queries the source database directly via query pushdown.
+
+## Question #29
+Note: This section contains one or more sets of questions with the same scenario and problem. Each question presents a unique solution to the problem. You must determine whether the solution meets the stated goals. More than one solution in the set might solve the problem. It is also possible that none of the solutions in the set solve the problem.
+After you answer a question in this section, you will NOT be able to return. As a result, these questions do not appear on the Review Screen.
+You have an Azure Databricks workspace named Workspace1 that contains a lakehouse and is enabled for Unity Catalog.
+You have a connection to a Microsoft SQL Server database named DB1.
+You need to expose the schemas and tables of DB1 to meet the following requirements:
+The schemas and tables can be queried in Databricks.
+The schemas and tables appear alongside other Unity Catalog objects.
+The data is NOT copied into Databricks-managed storage.
+Solution: You create a Databricks access connector.
+Does this meet the goal?
+
+* A. Yes
+* **B. No**
+
+## Question #30
+Note: This section contains one or more sets of questions with the same scenario and problem. Each question presents a unique solution to the problem. You must determine whether the solution meets the stated goals. More than one solution in the set might solve the problem. It is also possible that none of the solutions in the set solve the problem.
+After you answer a question in this section, you will NOT be able to return. As a result, these questions do not appear on the Review Screen.
+You have an Azure Databricks workspace named Workspace1 that contains a lakehouse and is enabled for Unity Catalog.
+You have a connection to a Microsoft SQL Server database named DB1.
+You need to expose the schemas and tables of DB1 to meet the following requirements:
+The schemas and tables can be queried in Databricks.
+The schemas and tables appear alongside other Unity Catalog objects.
+The data is NOT copied into Databricks-managed storage.
+Solution: You create a foreign catalog in Catalog Explorer.
+Does this meet the goal?
+
+* **A. Yes**
+* B. No
+
+**Explanation**
+
+* **Requirement:** Expose SQL Server schemas and tables in Databricks alongside Unity Catalog objects for live querying **without copying data into Databricks-managed storage**.
+* **Why the solution works:** Creating a **foreign catalog** in Unity Catalog (via Catalog Explorer or SQL syntax using Lakehouse Federation) connects Databricks directly to external databases like Microsoft SQL Server (`DB1`).
+
+**How it fulfills all requirements:**
+
+1. **Queryable in Databricks:** Databricks execution engine uses **query pushdown** to send SQL queries directly to `DB1`, reading data live at execution time.
+2. **Appears alongside Unity Catalog objects:** The external database schemas, tables, and views mirror seamlessly inside the Unity Catalog object hierarchy as a single catalog namespace.
+3. **Zero-Copy Access:** Data stays in the source SQL Server database and is **NOT** copied or ingested into Databricks-managed Delta Lake storage.
 
 
 
