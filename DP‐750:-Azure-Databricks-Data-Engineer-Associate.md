@@ -666,7 +666,36 @@ Here is the text extracted from the dropdown menus in the image:
 * **Reason:** `dbutils.secrets.get(scope="<scope-name>", key="storageKey")` safely fetches the secret value at runtime while automatically redacting it (`[REDACTED]`) from notebook outputs, logs, and Spark UI traces.
 * `dbutils.secrets.list` only lists metadata (keys/scopes), and `spark.conf.get` is used for retrieving Spark session parameters, not secrets from a secret scope.
 
+## Question #21
+HOTSPOT
+You have an Azure Databricks workspace that is enabled for Unity Catalog and contains a catalog named Catalog1. Catalog1 contains a schema named Schema1 and a table named Table1.
+You need to ensure that access to the data in Table1 is controlled by using attribute-based access control (ABAC).
+What should you apply to Table1, and how should you control access for users? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point.
 
+Here is the text extracted from the dropdown menus in the image:
+
+**Answer Area**
+
+**Apply to Table1:**
+* **A governed tag**
+* A table privilege
+* A workspace permission
+
+**To control user access:**
+* Create a dynamic view to restrict access.
+* **Create a Unity Catalog access policy.**
+* Grant the users the SELECT permission for Table1.
+
+**Explanation**
+
+1. **Apply to Table1 $\rightarrow$ A governed tag**
+* **Requirements:** Implement **Attribute-Based Access Control (ABAC)** on `Table1`.
+* **Reason:** ABAC relies on tagging catalog objects with metadata attributes. In Unity Catalog, **governed tags** (or tag objects) are applied to catalogs, schemas, tables, or columns (e.g., tagging `Table1` with `PII = High` or `Department = Finance`) to establish the metadata criteria used by access policies.
+
+2. **To control user access $\rightarrow$ Create a Unity Catalog access policy.**
+* **Requirements:** Dynamically control access based on attributes rather than explicit per-table grants.
+* **Reason:** Attribute-Based Access Control (ABAC) in Unity Catalog uses **access policies** that evaluate the tags applied to objects alongside user session context attributes (such as user group membership). Instead of issuing explicit individual `GRANT SELECT` statements on every table, an access policy dynamically grants or restricts permissions across all assets matching specific governed tags. Dynamic views are used for explicit row/column masking rules rather than ABAC policy management.
 
 
 
