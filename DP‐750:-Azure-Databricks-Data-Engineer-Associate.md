@@ -732,7 +732,30 @@ NOTE: Each correct selection is worth one point.
 * **Reason:** Executing `VACUUM table_name` permanently deletes unreferenced data files older than the retention period (`deletedFileRetentionDuration`). Because Delta Lake uses optimistic concurrency control and ACID snapshot isolation, tables remain completely available for ongoing reads/queries while `VACUUM` runs in the background.
 * `OPTIMIZE` compacts small files but does not delete old versions, dropping/recreating tables interrupts live queries, and `DELETE` operations only add tombstone records to transaction logs rather than freeing physical storage space.
 
+## Question #23
+You have an Azure Databricks workspace that is enabled for Unity Catalog and contains a managed Delta table named Table1. Table1 stores customer data.
+You need to implement a data retention solution that meets the following requirements:
+Deleted data must be retained for 30 days to support audits.
+Deleted data that is older than 30 days must be removed permanently.
+The solution must minimize administrative effort
+Which two properties should you configure? Each correct answer presents part of the solution.
+NOTE: Each correct selection is worth one point.
 
+* A. delta.timeUntilArchived
+* B. delta.enableDeletionVectors
+* **C. delta.logRetentionDuration**
+* **D. delta.deletedFileRetentionDuration**
+* E. delta.autoOptimize.autoCompact
+
+**Explanation**
+
+1. **`delta.deletedFileRetentionDuration` (Property D):**
+* **Role:** Controls how long removed/overwritten data files (such as records modified or deleted via `DELETE` or `MERGE`) are kept in storage before they are candidate files for physical cleanup via `VACUUM`.
+* **Configuration:** Setting `delta.deletedFileRetentionDuration = 'interval 30 days'` ensures that deleted data files are retained for exactly 30 days to support audit queries and time travel, and can be permanently removed by `VACUUM` once they cross the 30-day threshold.
+
+2. **`delta.logRetentionDuration` (Property C):**
+* **Role:** Controls how long transaction log history (`_delta_log`) is kept for time travel and auditing.
+* **Configuration:** Setting `delta.logRetentionDuration = 'interval 30 days'` guarantees that audit queries can inspect the transaction history up to 30 days ago, while allowing older log commits to be automatically cleaned up.
 
 
 
