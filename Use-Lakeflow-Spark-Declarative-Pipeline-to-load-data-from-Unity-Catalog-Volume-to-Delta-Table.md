@@ -34,6 +34,48 @@ Data quality constraints are declared directly within table definitions using ex
 * `@dlt.expect_or_drop("valid_amount", "amount > 0")`: Automatically drops invalid records before writing to target.
 * `@dlt.expect_or_fail("valid_status", "status IN ('A', 'B')")`: Fails the pipeline execution immediately if invalid records appear.
 
+## Medallion Architecture
+
+Medallion Architecture (also known as the multi-hop architecture) is a data design pattern used to logically organize data in a Lakehouse. It structures data into three distinct layers—Bronze, Silver, and Gold—as it flows from raw source files into refined, enterprise-ready data assets.
+* This architecture balances continuous ingestion speed with strict data quality and analytical performance.
+
+```text
+ +-----------------+       +-----------------+       +-----------------+
+ |  BRONZE LAYER   |  -->  |  SILVER LAYER   |  -->  |   GOLD LAYER    |
+ |   (Raw / CDC)   |       | (Cleaned / Prepped)|    | (Aggregated/BI) |
+ +-----------------+       +-----------------+       +-----------------+
+```
+
+**The Three Layers**
+
+#### 1. Bronze Layer (Raw Ingestion)
+
+* **Purpose:** Acts as the landing zone and append-only historical archive for all raw source data.
+* **Characteristics:**
+* Preserves source system structure without schema changes or transformations.
+* Ingests data incrementally via streams, CDC (Change Data Capture), or batch jobs (e.g., via Lakeflow Connect or Auto Loader).
+* Retains original data format metadata, timestamps, and raw payloads (often including raw JSON or strings).
+* **Primary Consumers:** Data engineers and automated transformation pipelines.
+
+#### 2. Silver Layer (Cleaned & Conformed)
+
+* **Purpose:** Represents a cleansed, validated, and conformed single source of truth across the enterprise.
+* **Characteristics:**
+* Raw data from the Bronze layer is parsed, filtered, deduplicated, and enriched.
+* Enforces schema conformance, null checks, and data quality expectations (e.g., using Delta Live Tables / Lakeflow Pipelines rules).
+* Joins related source entities to build clean relational models (third normal form or light dimensional models).
+* **Primary Consumers:** Data scientists, ad-hoc analysts, and downstream aggregation pipelines.
+
+#### 3. Gold Layer (Business-Level Aggregates)
+
+* **Purpose:** Delivers high-performance, project-specific data modeled directly for business reporting and analytics.
+* **Characteristics:**
+* Highly aggregated, structured, and optimized using Star Schemas (fact and dimension tables) or wide flattened tables.
+* Applies final business logic, KPIs, and metrics calculations.
+* Optimized for read performance (using Z-Ordering, liquid clustering, and Delta indexing).
+* **Primary Consumers:** BI dashboards (Power BI, Databricks SQL), executive reports, and production ML models.
+
+
 # Use Lakeflow Spark Declarative Pipeline to load data from Unity Catalog Volume to Delta Table
 
 ## File Structure
