@@ -48,7 +48,7 @@ Medallion Architecture (also known as the multi-hop architecture) is a data desi
 
 **The Three Layers**
 
-#### 1. Bronze Layer (Raw Ingestion)
+### 1. Bronze Layer (Raw Ingestion)
 
 * **Purpose:** Acts as the landing zone and append-only historical archive for all raw source data.
 * **Characteristics:**
@@ -57,7 +57,7 @@ Medallion Architecture (also known as the multi-hop architecture) is a data desi
 * Retains original data format metadata, timestamps, and raw payloads (often including raw JSON or strings).
 * **Primary Consumers:** Data engineers and automated transformation pipelines.
 
-#### 2. Silver Layer (Cleaned & Conformed)
+### 2. Silver Layer (Cleaned & Conformed)
 
 * **Purpose:** Represents a cleansed, validated, and conformed single source of truth across the enterprise.
 * **Characteristics:**
@@ -66,7 +66,7 @@ Medallion Architecture (also known as the multi-hop architecture) is a data desi
 * Joins related source entities to build clean relational models (third normal form or light dimensional models).
 * **Primary Consumers:** Data scientists, ad-hoc analysts, and downstream aggregation pipelines.
 
-#### 3. Gold Layer (Business-Level Aggregates)
+### 3. Gold Layer (Business-Level Aggregates)
 
 * **Purpose:** Delivers high-performance, project-specific data modeled directly for business reporting and analytics.
 * **Characteristics:**
