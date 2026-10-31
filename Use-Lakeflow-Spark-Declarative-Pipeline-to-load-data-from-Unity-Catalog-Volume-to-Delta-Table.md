@@ -75,6 +75,15 @@ Medallion Architecture (also known as the multi-hop architecture) is a data desi
 * Optimized for read performance (using Z-Ordering, liquid clustering, and Delta indexing).
 * **Primary Consumers:** BI dashboards (Power BI, Databricks SQL), executive reports, and production ML models.
 
+## Delta Live Tables (DLT)
+
+Delta Live Tables (DLT) is a declarative data processing framework in Azure Databricks designed to simplify building, deploying, and managing reliable batch and streaming ETL/ELT pipelines.
+* Rather than writing complex, imperative code to manually manage spark clusters, checkpoint locations, streaming states, and error handling, DLT allows data engineers to declare what data transformations to perform using standard SQL or Python. The DLT engine then automatically handles how to execute, scale, and maintain those pipelines.
+
+**@dlt.table decorator**
+
+In Delta Live Tables (DLT) and Lakeflow Pipelines, the @dlt.table decorator is used in Python to define a target Delta table within your data pipeline framework.
+* Rather than writing procedural imperative code to create, load, or manage storage paths for tables, @dlt.table allows you to declare a table's schema and transformation logic using Spark DataFrames. DLT then handles pipeline orchestration, cluster management, state tracking, and ACID transaction writes under the hood.
 
 # Use Lakeflow Spark Declarative Pipeline to load data from Unity Catalog Volume to Delta Table
 
