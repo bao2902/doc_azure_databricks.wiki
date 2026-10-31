@@ -79,7 +79,7 @@ Medallion Architecture (also known as the multi-hop architecture) is a data desi
 # Use Lakeflow Spark Declarative Pipeline to load data from Unity Catalog Volume to Delta Table
 
 ## File Structure
-
+```text
 bundle_1/
 ├── resources/
 │   └── bundle_1_pipeline.yml     # Lakeflow SDP pipeline declaration (Serverless, Catalog/Schema settings)
@@ -89,7 +89,7 @@ bundle_1/
 ├── .gitignore
 ├── databricks.yml                # Main DAB bundle config (includes resources/*.yml & targets)
 └── README.md
-
+```
 ## Core Pipeline Notebook
 
 bundle_1/src/Notebook_Lakeflow_SDP.ipynb
