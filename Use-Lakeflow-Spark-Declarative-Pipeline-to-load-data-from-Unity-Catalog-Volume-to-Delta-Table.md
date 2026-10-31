@@ -138,10 +138,11 @@ sales_schema = StructType([
     StructField("status", StringType(), True),
     StructField("transaction_timestamp", StringType(), True)
 ])
+```
 
-# -------------------------------------------------------------------
-# BRONZE LAYER: Capture file metadata directly from cloud files
-# -------------------------------------------------------------------
+### BRONZE LAYER: Capture file metadata directly from cloud files
+
+```py
 @dlt.table(
     name="sales_bronze",
     comment="Raw streaming table ingested from JSON via Auto Loader with file metadata"
@@ -155,10 +156,11 @@ def sales_bronze():
         .load("/Volumes/main/default/landing_volume/raw_sales/")
         .withColumn("source_file", F.expr("_metadata.file_name"))  # <--- Capture metadata HERE
     )
+```
 
-# -------------------------------------------------------------------
-# SILVER LAYER: Read standard source_file column from sales_bronze
-# -------------------------------------------------------------------
+### SILVER LAYER: Read standard source_file column from sales_bronze
+
+```py
 @dlt.table(
     name="sales_silver",
     comment="Cleaned sales records with type casting and quality checks"
@@ -172,10 +174,11 @@ def sales_silver():
         .withColumn("ingestion_timestamp", F.current_timestamp())
         # source_file is now passed along seamlessly from sales_bronze!
     )
+```
 
-# -------------------------------------------------------------------
-# GOLD LAYER: Materialized view for aggregated metrics
-# -------------------------------------------------------------------
+### GOLD LAYER: Materialized view for aggregated metrics
+
+```py
 @dlt.table(
     name="customer_sales_summary",
     comment="Aggregated sales metrics per customer"
