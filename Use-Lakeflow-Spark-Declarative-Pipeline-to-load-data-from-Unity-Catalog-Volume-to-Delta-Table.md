@@ -119,9 +119,7 @@ bundle_1/
 ├── src/
 │   ├── Notebook_Lakeflow_SDP.ipynb # Core pipeline notebook (dlt decorators: Bronze -> Silver -> Gold)
 │   ├── Notebook_Query.ipynb
-├── .gitignore
 ├── databricks.yml                # Main DAB bundle config (includes resources/*.yml & targets)
-└── README.md
 ```
 ## Core Pipeline Notebook
 
