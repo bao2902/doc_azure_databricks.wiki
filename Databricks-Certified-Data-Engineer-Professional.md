@@ -32,19 +32,14 @@ The Databricks Certified Data Engineer Professional certification validates adva
 * Lakeflow Jobs / Workflows: Orchestrating multi-task DAGs, passing parameters via task values, managing task dependencies, conditional execution, and alert destinations.
 * DevOps & Software Engineering: Automating deployments with Databricks Asset Bundles (DABs), CLI, REST APIs, Git integration, and CI/CD pipeline management across environments (Dev, Staging, Prod).
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><div _ngcontent-ng-c1477163525="" inline-copy-host="" class="markdown markdown-main-panel md-content enable-luminous-fast-follows enable-updated-hr-color tutor-markdown-rendering" id="model-response-message-contentr_671c1fc8f40f82ee" aria-busy="false" aria-live="polite" dir="ltr" style="--animation-duration: 400ms; --fade-animation-function: ease-out; animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: block; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; flex-direction: row; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px !important; margin-bottom: 0px; margin-left: 0px !important; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 2.66667px; overlay: none; padding: 0px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rule: 2.66667px rgb(31, 31, 31); rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;">
-Feature | Data Engineer Associate | Data Engineer Professional
--- | -- | --
-Focus | Core platform mechanics, SQL/PySpark syntax, basic DLT concepts. | Advanced performance tuning, edge-case troubleshooting, enterprise governance, CI/CD.
-Delta Lake | Standard DDL/DML (CREATE, INSERT, UPDATE, MERGE). | Log mechanics, concurrency control, manual file pruning, VACUUM risks.
-Streaming | Auto Loader ingestion and basic stream processing. | Watermarking, stateful joins, CDC merge execution, custom streaming sinks.
-Deployment | Workspace UI and basic job scheduling. | Databricks Asset Bundles (DABs), REST API automation, multi-environment CI/CD.
+## Associate vs. Professional Comparison
 
-</div></body></html><!--EndFragment-->
-</body>
-</html>
+| Feature | Data Engineer Associate | Data Engineer Professional |
+| --- | --- | --- |
+| **Focus** | Core platform mechanics, SQL/PySpark syntax, basic DLT concepts. | Advanced performance tuning, edge-case troubleshooting, enterprise governance, CI/CD. |
+| **Delta Lake** | Standard DDL/DML (`CREATE`, `INSERT`, `UPDATE`, `MERGE`). | Log mechanics, concurrency control, manual file pruning, `VACUUM` risks. |
+| **Streaming** | Auto Loader ingestion and basic stream processing. | Watermarking, stateful joins, CDC merge execution, custom streaming sinks. |
+| **Deployment** | Workspace UI and basic job scheduling. | Databricks Asset Bundles (DABs), REST API automation, multi-environment CI/CD. |
 
 
 
