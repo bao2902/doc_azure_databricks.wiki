@@ -42,6 +42,28 @@ The Databricks Certified Data Engineer Professional certification validates adva
 | **Deployment** | Workspace UI and basic job scheduling. | Databricks Asset Bundles (DABs), REST API automation, multi-environment CI/CD. |
 
 
+# Topic 1
+
+## Question #1
+An upstream system has been configured to pass the date for a given batch of data to the Databricks Jobs API as a parameter. The notebook to be scheduled will use this parameter to load data with the following code:
+df = spark.read.format("parquet").load(f"/mnt/source/(date)")
+Which code block should be used to create the date Python variable used in the above code block?
+
+* A. date = spark.conf.get("date")
+* B. input_dict = input() date= input_dict["date"]
+* C. import sys date = sys.argv[1]
+* D. date = dbutils.notebooks.getParam("date")
+* **E. dbutils.widgets.text("date", "null") date = dbutils.widgets.get("date")**
+
+**Explanation**
+
+When passing parameters to a Databricks Notebook task via Lakeflow Jobs / Databricks Jobs API or workflow orchestration (e.g., using base parameters or job parameters), Databricks uses **Notebook Widgets** under the hood to receive those key-value parameters.
+
+To access job parameters inside a Python notebook, you must:
+
+1. Define/register the widget parameter using `dbutils.widgets.text("date", "default_value")` (or another widget type).
+2. Retrieve the runtime string value passed by the job execution using `dbutils.widgets.get("date")`.
+
 
 
 
