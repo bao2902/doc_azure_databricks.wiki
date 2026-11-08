@@ -1,0 +1,69 @@
+
+
+## bundle_1/src/Notebook_AutoLoader_Widget.ipynb
+
+```py
+# Databricks notebook source
+# 1. Define Notebook Widgets with default values
+dbutils.widgets.text("catalog", "main", "Catalog Name")
+dbutils.widgets.text("schema", "default", "Schema Name")
+dbutils.widgets.text("raw_dir", "raw_sales", "Raw Directory Name")
+dbutils.widgets.text("target_table", "sales_bronze_sql", "Target Table Name")
+
+# 2. Retrieve Widget values into variables
+catalog = dbutils.widgets.get("catalog")
+schema = dbutils.widgets.get("schema")
+raw_dir = dbutils.widgets.get("raw_dir")
+target_table = dbutils.widgets.get("target_table")
+
+# Dynamic Volume paths based on widget parameters
+volume_base = f"/Volumes/{catalog}/{schema}/landing_volume"
+raw_path = f"{volume_base}/{raw_dir}/"
+schema_location = f"{volume_base}/_schemas/{target_table}"
+checkpoint_location = f"{volume_base}/_checkpoints/{target_table}"
+full_table_name = f"{catalog}.{schema}.{target_table}"
+
+# 3. Execute Parameterized Auto Loader Stream
+(spark.readStream
+  .format("cloudFiles")
+  .option("cloudFiles.format", "json")
+  .option("cloudFiles.schemaLocation", schema_location)
+  .option("cloudFiles.inferColumnTypes", "true")
+  .load(raw_path)
+  .writeStream
+  .option("checkpointLocation", checkpoint_location)
+  .trigger(availableNow=True)
+  .toTable(full_table_name)
+)
+```
+
+This notebook pattern acts as a **parameterized, incremental ingestion worker** designed to run inside automated workflows (like Databricks Jobs or Asset Bundles) using **Auto Loader** on **Unity Catalog Volumes**.
+
+Here is a line-by-line breakdown of how the three sections function together:
+
+---
+
+### **Section 1 & 2: Widget Definitions & Dynamic Path Resolution**
+
+* **Environment Isolation & Reusability:** By decoupling hardcoded catalog names or folder strings into `dbutils.widgets.get(...)`, the exact same notebook script can ingest sales data into `main.default.sales_bronze_sql` in `dev`, or `prod_catalog.finance.orders_bronze` in `prod` without modifying a single line of code.
+* **Unity Catalog Volume Conventions:** It dynamically maps system paths using standard 3-tier catalog namespace syntax (`/Volumes/<catalog>/<schema>/<volume>/...`):
+* `raw_path`: Points directly to the landing zone directory where raw JSON files arrive.
+* `schema_location`: Dedicated directory for Auto Loader to infer and persist the JSON schema state across executions.
+* `checkpoint_location`: Stores Spark Structured Streaming commit logs to ensure exact-once processing semantics.
+
+---
+
+### **Section 3: Auto Loader Streaming Execution**
+
+1. `.format("cloudFiles")`: Invokes Databricks **Auto Loader**, which manages file discovery efficiently in cloud storage without expensive file listing scans.
+2. `.option("cloudFiles.format", "json")`: Specifies that input data consists of raw JSON payloads.
+3. `.option("cloudFiles.schemaLocation", schema_location)`: Instructs Auto Loader where to store the tracked schema. On first run, it infers the schema from sample files; on subsequent runs, it enforces this recorded schema.
+4. `.option("cloudFiles.inferColumnTypes", "true")`: Forces Auto Loader to detect primitive types (ints, timestamps, booleans) instead of defaulting everything to string values.
+5. `.option("checkpointLocation", checkpoint_location)`: Keeps track of which files have already been processed so the stream never ingests duplicate records on retry.
+6. `.trigger(availableNow=True)`: **The key architectural configuration for batch jobs.** Tells Spark to process all newly arrived files currently in `raw_path` as a micro-batch, update the checkpoint, and **immediately shut down the stream**.
+7. `.toTable(full_table_name)`: Appends the processed stream directly into the target Delta Lake table in Unity Catalog.
+
+
+
+
+
