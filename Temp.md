@@ -63,6 +63,80 @@ Here is a line-by-line breakdown of how the three sections function together:
 6. `.trigger(availableNow=True)`: **The key architectural configuration for batch jobs.** Tells Spark to process all newly arrived files currently in `raw_path` as a micro-batch, update the checkpoint, and **immediately shut down the stream**.
 7. `.toTable(full_table_name)`: Appends the processed stream directly into the target Delta Lake table in Unity Catalog.
 
+## bundle_1/src/Notebook_Job_API.ipynb
+
+```py
+# Databricks notebook source
+from databricks.sdk import WorkspaceClient
+from databricks.sdk.service import jobs
+
+# 1. Initialize WorkspaceClient
+w = WorkspaceClient()
+
+# 2. Define Job targeting the Auto Loader Notebook
+# Omitting cluster definitions defaults task execution to Serverless compute
+job = w.jobs.create(
+    name="Parameterized_AutoLoader_Ingestion_Job",
+    tasks=[
+        jobs.Task(
+            task_key="run_autoloader_ingest",
+            notebook_task=jobs.NotebookTask(
+                notebook_path="/Users/nguyenvietbao2902@gmail.com/azure_databricks/bundle_1/src/Notebook_Job_API.ipynb",
+                base_parameters={
+                    "catalog": "main",
+                    "schema": "default",
+                    "raw_dir": "raw_sales",
+                    "target_table": "sales_bronze_sql"
+                }
+            )
+        )
+    ]
+)
+
+print(f"Successfully Created Auto Loader Job ID: {job.job_id}")
+
+# 3. Trigger immediate execution
+run_now_response = w.jobs.run_now(
+    job_id=job.job_id,
+    job_parameters={
+        "raw_dir": "raw_sales",
+        "target_table": "sales_bronze_sql"
+    }
+)
+
+print(f"Triggered Run ID: {run_now_response.run_id}")     
+```
+
+This script uses the official Python `databricks-sdk` to programmatically create and trigger a Databricks Job that executes on **Serverless Compute**.
+
+Here is a breakdown of how each component works:
+
+---
+
+### **1. SDK Client Authentication**
+
+* **Implicit Context Authentication:** Calling `WorkspaceClient()` without passing `host` or `token` allows the SDK to automatically detect and re-use the active authentication context of the workspace notebook environment.
+
+---
+
+### **2. Programmatic Job Creation (`w.jobs.create`)**
+
+* **Serverless Compute Provisioning:** Because no cluster definitions (`new_cluster` or `job_cluster_key`) are provided inside `jobs.Task()`, Databricks automatically routes execution to **Serverless Compute for Jobs**.
+* **Task Mapping:** `task_key="run_autoloader_ingest"` creates a single-task job pointing to a notebook path.
+* **Base Parameters Injection:** `base_parameters` passes default values into the target notebook, which are consumed by `dbutils.widgets.get()` inside that notebook.
+
+---
+
+### **3. Asynchronous Job Triggering (`w.jobs.run_now`)**
+
+* **Immediate Execution:** `w.jobs.run_now()` triggers a run for the newly created `job_id`.
+* **Runtime Overrides:** `job_parameters` allows passing dynamic parameter values at runtime, overriding the defaults specified in `base_parameters`.
+
+
+
+
+
+
 
 
 
