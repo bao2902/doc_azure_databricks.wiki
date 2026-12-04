@@ -1,9 +1,7 @@
----
-
 <div align="center">
 
-**Modern Data Platform Architecture Portfolio**  
+## 🌐 Enterprise Data & Cloud Engineering Portfolio
 
-[📁 GitHub Repositories](https://github.com/bao2902?tab=repositories) • [💼 LinkedIn Profile](https://www.linkedin.com/in/bao-nguyen-a7493392/) • [🏠 Architecture Hub Home](https://github.com/bao2902/doc_home/wiki/)
+### 🏠 [Architecture Hub Home](https://github.com/bao2902/doc_home/wiki/) • 💼 [LinkedIn Profile](https://www.linkedin.com/in/bao-nguyen-a7493392/) • 📁 [GitHub Repositories](https://github.com/bao2902?tab=repositories)
 
 </div>
